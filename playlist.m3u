@@ -1,121 +1,161 @@
 #EXTM3U
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/c7140efe06d93642fcc9805077c49aa5.png" group-title="Gà Vàng 24H",🟢 18:30 29/11 Udinese vs Fiorentina [CRIS] (hls)
-https://playback.livetl002.com/live/4wyrn4h618kvq86.m3u8
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/c7140efe06d93642fcc9805077c49aa5.png" group-title="Gà Vàng 24H",🟢 14:30 29/11 Udinese vs Fiorentina [__BA_NAME__] (hls)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.m3u8
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/c7140efe06d93642fcc9805077c49aa5.png" group-title="Gà Vàng 24H",🟢 18:30 29/11 Udinese vs Fiorentina [CRIS] (flv)
-https://playback.livetl002.com/live/4wyrn4h618kvq86.flv
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/c7140efe06d93642fcc9805077c49aa5.png" group-title="Gà Vàng 24H",🟢 14:30 29/11 Udinese vs Fiorentina [__BA_NAME__] (flv)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.flv
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/9592d1e0be6375b9e6c5ef169b7aa864.png" group-title="Gà Vàng 24H",🟢 19:00 29/11 Everton vs Liverpool [Siêu] (hls)
-https://playback.livetl002.com/live/vjxm8gheo6jvr6o.m3u8
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/9592d1e0be6375b9e6c5ef169b7aa864.png" group-title="Gà Vàng 24H",🟢 15:00 29/11 Everton vs Liverpool [__BA_NAME__] (hls)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.m3u8
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/9592d1e0be6375b9e6c5ef169b7aa864.png" group-title="Gà Vàng 24H",🟢 19:00 29/11 Everton vs Liverpool [Siêu] (flv)
-https://playback.livetl002.com/live/vjxm8gheo6jvr6o.flv
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/9592d1e0be6375b9e6c5ef169b7aa864.png" group-title="Gà Vàng 24H",🟢 15:00 29/11 Everton vs Liverpool [__BA_NAME__] (flv)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.flv
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/fed18f35e0d187fb4c812f24a97c3e6a.png" group-title="Gà Vàng 24H",🟢 18:00 29/11 Hai Phong FC vs Viettel [KAYTI] (hls)
-https://playback.livetl002.com/live/k82rekhgl6jwrep.m3u8
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/fed18f35e0d187fb4c812f24a97c3e6a.png" group-title="Gà Vàng 24H",🟢 14:00 29/11 Hai Phong FC vs Viettel [__BA_NAME__] (hls)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.m3u8
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/fed18f35e0d187fb4c812f24a97c3e6a.png" group-title="Gà Vàng 24H",🟢 18:00 29/11 Hai Phong FC vs Viettel [KAYTI] (flv)
-https://playback.livetl002.com/live/k82rekhgl6jwrep.flv
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/fed18f35e0d187fb4c812f24a97c3e6a.png" group-title="Gà Vàng 24H",🟢 14:00 29/11 Hai Phong FC vs Viettel [__BA_NAME__] (flv)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.flv
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/92fad199d241f1b19cc80aa749693711.png" group-title="Gà Vàng 24H",🟢 18:00 29/11 Sukhothai FC vs True Bangkok United [A Long] (hls)
-https://playback.livetl002.com/live/3glrw7hnd9pvqdy.m3u8
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/92fad199d241f1b19cc80aa749693711.png" group-title="Gà Vàng 24H",🟢 14:00 29/11 Sukhothai FC vs True Bangkok United [__BA_NAME__] (hls)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.m3u8
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/92fad199d241f1b19cc80aa749693711.png" group-title="Gà Vàng 24H",🟢 18:00 29/11 Sukhothai FC vs True Bangkok United [A Long] (flv)
-https://playback.livetl002.com/live/3glrw7hnd9pvqdy.flv
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/92fad199d241f1b19cc80aa749693711.png" group-title="Gà Vàng 24H",🟢 14:00 29/11 Sukhothai FC vs True Bangkok United [__BA_NAME__] (flv)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.flv
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/54d8cca610fda7b60925116c3b2aacdb.png" group-title="Gà Vàng 24H",🟢 19:00 29/11 Swansea City vs Cardiff City [Khang Hi] (hls)
-https://playback.livetl002.com/live/4jwq2ghnjvk8m0v.m3u8
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/54d8cca610fda7b60925116c3b2aacdb.png" group-title="Gà Vàng 24H",🟢 15:00 29/11 Swansea City vs Cardiff City [__BA_NAME__] (hls)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.m3u8
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/54d8cca610fda7b60925116c3b2aacdb.png" group-title="Gà Vàng 24H",🟢 19:00 29/11 Swansea City vs Cardiff City [Khang Hi] (flv)
-https://playback.livetl002.com/live/4jwq2ghnjvk8m0v.flv
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/54d8cca610fda7b60925116c3b2aacdb.png" group-title="Gà Vàng 24H",🟢 15:00 29/11 Swansea City vs Cardiff City [__BA_NAME__] (flv)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.flv
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/fb00f7ae0bf4530e86baf7bec110f69f.png" group-title="Gà Vàng 24H",🟢 19:00 29/11 Port FC vs PT Prachuap FC [Wem By] (hls)
-https://playback.livetl002.com/live/1l4rjnh9vgjxm7v.m3u8
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/fb00f7ae0bf4530e86baf7bec110f69f.png" group-title="Gà Vàng 24H",🟢 15:00 29/11 Port FC vs PT Prachuap FC [__BA_NAME__] (hls)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.m3u8
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/fb00f7ae0bf4530e86baf7bec110f69f.png" group-title="Gà Vàng 24H",🟢 19:00 29/11 Port FC vs PT Prachuap FC [Wem By] (flv)
-https://playback.livetl002.com/live/1l4rjnh9vgjxm7v.flv
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/fb00f7ae0bf4530e86baf7bec110f69f.png" group-title="Gà Vàng 24H",🟢 15:00 29/11 Port FC vs PT Prachuap FC [__BA_NAME__] (flv)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.flv
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/58d14099f30e9fb625a32d63f6a7b415.png" group-title="Gà Vàng 24H",🟢 18:00 29/11 Skala 1911 Stryi vs Bratslav Vinnytsia [Titan] (hls)
-https://playback.livetl002.com/live/4wyrn4h635v1q86.m3u8
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/e4dba0e2b72f3f545ece098b91b811a1.png" group-title="Gà Vàng 24H",🟢 15:30 29/11 FC Magdeburg vs Energie Cottbus [__BA_NAME__] (hls)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.m3u8
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/58d14099f30e9fb625a32d63f6a7b415.png" group-title="Gà Vàng 24H",🟢 18:00 29/11 Skala 1911 Stryi vs Bratslav Vinnytsia [Titan] (flv)
-https://playback.livetl002.com/live/4wyrn4h635v1q86.flv
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/e4dba0e2b72f3f545ece098b91b811a1.png" group-title="Gà Vàng 24H",🟢 15:30 29/11 FC Magdeburg vs Energie Cottbus [__BA_NAME__] (flv)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.flv
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/f8993b9b6ef45bb8ff7c2b5d1ecc273b.png" group-title="Gà Vàng 24H",🟢 18:00 29/11 Cádiz CF Mirandilla vs Real Betis C [Naruto] (hls)
-https://playback.livetl002.com/live/965mkyhk67n1r1g.m3u8
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/905c9970324cb292f1023890265f25ab.png" group-title="Gà Vàng 24H",🟢 14:00 29/11 CD Utrera vs Xerez Deportivo FC [__BA_NAME__] (hls)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.m3u8
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/f8993b9b6ef45bb8ff7c2b5d1ecc273b.png" group-title="Gà Vàng 24H",🟢 18:00 29/11 Cádiz CF Mirandilla vs Real Betis C [Naruto] (flv)
-https://playback.livetl002.com/live/965mkyhk67n1r1g.flv
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/905c9970324cb292f1023890265f25ab.png" group-title="Gà Vàng 24H",🟢 14:00 29/11 CD Utrera vs Xerez Deportivo FC [__BA_NAME__] (flv)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.flv
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/905c9970324cb292f1023890265f25ab.png" group-title="Gà Vàng 24H",🟢 18:00 29/11 CD Utrera vs Xerez Deportivo FC [Đoàn Dự] (hls)
-https://playback.livetl002.com/live/y39mp1h6231wmoj.m3u8
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/27e54a034c473d0f8a374395f5ef6324.png" group-title="Gà Vàng 24H",🟢 14:00 29/11 Real Zaragoza B vs SD Ejea [__BA_NAME__] (hls)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.m3u8
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/905c9970324cb292f1023890265f25ab.png" group-title="Gà Vàng 24H",🟢 18:00 29/11 CD Utrera vs Xerez Deportivo FC [Đoàn Dự] (flv)
-https://playback.livetl002.com/live/y39mp1h6231wmoj.flv
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/27e54a034c473d0f8a374395f5ef6324.png" group-title="Gà Vàng 24H",🟢 14:00 29/11 Real Zaragoza B vs SD Ejea [__BA_NAME__] (flv)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.flv
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/27e54a034c473d0f8a374395f5ef6324.png" group-title="Gà Vàng 24H",🟢 18:00 29/11 Real Zaragoza B vs SD Ejea [Rio] (hls)
-https://playback.livetl002.com/live/n54qllhnov5lqvy.m3u8
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/8e01c4c38c455970a40445e6c18aa0e7.png" group-title="Gà Vàng 24H",🟢 14:00 29/11 Cantoria 2017 vs CD Huetor Vega [__BA_NAME__] (hls)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.m3u8
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/27e54a034c473d0f8a374395f5ef6324.png" group-title="Gà Vàng 24H",🟢 18:00 29/11 Real Zaragoza B vs SD Ejea [Rio] (flv)
-https://playback.livetl002.com/live/n54qllhnov5lqvy.flv
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/8e01c4c38c455970a40445e6c18aa0e7.png" group-title="Gà Vàng 24H",🟢 14:00 29/11 Cantoria 2017 vs CD Huetor Vega [__BA_NAME__] (flv)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.flv
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/8e01c4c38c455970a40445e6c18aa0e7.png" group-title="Gà Vàng 24H",🟢 18:00 29/11 Cantoria 2017 vs CD Huetor Vega [CRIS] (hls)
-https://playback.livetl002.com/live/23xmvkh67wvdqg8.m3u8
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/685a4b69960162eaeacbf9bb4ce1ce3e.png" group-title="Gà Vàng 24H",🟢 14:00 29/11 CD Colunga vs Club Siero [__BA_NAME__] (hls)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.m3u8
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/8e01c4c38c455970a40445e6c18aa0e7.png" group-title="Gà Vàng 24H",🟢 18:00 29/11 Cantoria 2017 vs CD Huetor Vega [CRIS] (flv)
-https://playback.livetl002.com/live/23xmvkh67wvdqg8.flv
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/685a4b69960162eaeacbf9bb4ce1ce3e.png" group-title="Gà Vàng 24H",🟢 14:00 29/11 CD Colunga vs Club Siero [__BA_NAME__] (flv)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.flv
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/685a4b69960162eaeacbf9bb4ce1ce3e.png" group-title="Gà Vàng 24H",🟢 18:00 29/11 CD Colunga vs Club Siero [Siêu] (hls)
-https://playback.livetl002.com/live/4jwq2ghnlzn9m0v.m3u8
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/d88fca9070cadd251b88c97fb9a4eafc.png" group-title="Gà Vàng 24H",🟢 14:00 29/11 Epila CF vs CD Cuarte Industrial [__BA_NAME__] (hls)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.m3u8
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/685a4b69960162eaeacbf9bb4ce1ce3e.png" group-title="Gà Vàng 24H",🟢 18:00 29/11 CD Colunga vs Club Siero [Siêu] (flv)
-https://playback.livetl002.com/live/4jwq2ghnlzn9m0v.flv
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/d88fca9070cadd251b88c97fb9a4eafc.png" group-title="Gà Vàng 24H",🟢 14:00 29/11 Epila CF vs CD Cuarte Industrial [__BA_NAME__] (flv)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.flv
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/d88fca9070cadd251b88c97fb9a4eafc.png" group-title="Gà Vàng 24H",🟢 18:00 29/11 Epila CF vs CD Cuarte Industrial [KAYTI] (hls)
-https://playback.livetl002.com/live/vjxm8ghezyvdr6o.m3u8
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/88c1502747f955f5fe11a173ed135143.png" group-title="Gà Vàng 24H",🟢 14:00 29/11 SD Eibar C vs Pasaia KE [__BA_NAME__] (hls)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.m3u8
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/d88fca9070cadd251b88c97fb9a4eafc.png" group-title="Gà Vàng 24H",🟢 18:00 29/11 Epila CF vs CD Cuarte Industrial [KAYTI] (flv)
-https://playback.livetl002.com/live/vjxm8ghezyvdr6o.flv
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/88c1502747f955f5fe11a173ed135143.png" group-title="Gà Vàng 24H",🟢 14:00 29/11 SD Eibar C vs Pasaia KE [__BA_NAME__] (flv)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.flv
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/88c1502747f955f5fe11a173ed135143.png" group-title="Gà Vàng 24H",🟢 18:00 29/11 SD Eibar C vs Pasaia KE [A Long] (hls)
-https://playback.livetl002.com/live/965mkyhkpezpr1g.m3u8
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/360838e8ce33486a6074a3bb64f910ea.png" group-title="Gà Vàng 24H",🟢 14:00 29/11 Formentera vs Inter Ibiza [__BA_NAME__] (hls)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.m3u8
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/88c1502747f955f5fe11a173ed135143.png" group-title="Gà Vàng 24H",🟢 18:00 29/11 SD Eibar C vs Pasaia KE [A Long] (flv)
-https://playback.livetl002.com/live/965mkyhkpezpr1g.flv
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/360838e8ce33486a6074a3bb64f910ea.png" group-title="Gà Vàng 24H",🟢 14:00 29/11 Formentera vs Inter Ibiza [__BA_NAME__] (flv)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.flv
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/360838e8ce33486a6074a3bb64f910ea.png" group-title="Gà Vàng 24H",🟢 18:00 29/11 Formentera vs Inter Ibiza [Khang Hi] (hls)
-https://playback.livetl002.com/live/y39mp1h67149moj.m3u8
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/261de05f169143cb56585e2f527db79f.png" group-title="Gà Vàng 24H",🟢 14:00 29/11 CD Anguiano vs CA River Ebro [__BA_NAME__] (hls)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.m3u8
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/360838e8ce33486a6074a3bb64f910ea.png" group-title="Gà Vàng 24H",🟢 18:00 29/11 Formentera vs Inter Ibiza [Khang Hi] (flv)
-https://playback.livetl002.com/live/y39mp1h67149moj.flv
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/261de05f169143cb56585e2f527db79f.png" group-title="Gà Vàng 24H",🟢 14:00 29/11 CD Anguiano vs CA River Ebro [__BA_NAME__] (flv)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.flv
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/261de05f169143cb56585e2f527db79f.png" group-title="Gà Vàng 24H",🟢 18:00 29/11 CD Anguiano vs CA River Ebro [Wem By] (hls)
-https://playback.livetl002.com/live/n54qllhnv97yqvy.m3u8
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/d0a84d4bf9f860b8a104abf5b9950827.png" group-title="Gà Vàng 24H",🟢 14:00 29/11 CD Llanes vs CD Covadonga [__BA_NAME__] (hls)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.m3u8
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/261de05f169143cb56585e2f527db79f.png" group-title="Gà Vàng 24H",🟢 18:00 29/11 CD Anguiano vs CA River Ebro [Wem By] (flv)
-https://playback.livetl002.com/live/n54qllhnv97yqvy.flv
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/d0a84d4bf9f860b8a104abf5b9950827.png" group-title="Gà Vàng 24H",🟢 14:00 29/11 CD Llanes vs CD Covadonga [__BA_NAME__] (flv)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.flv
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/d0a84d4bf9f860b8a104abf5b9950827.png" group-title="Gà Vàng 24H",🟢 18:00 29/11 CD Llanes vs CD Covadonga [Titan] (hls)
-https://playback.livetl002.com/live/318q66hxl6x1qo9.m3u8
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/673ff7cb514eedd845ce10bd553656e2.png" group-title="Gà Vàng 24H",🟢 14:00 29/11 Jagiellonia Bialystok Youth vs Slask Wroclaw Youth [__BA_NAME__] (hls)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.m3u8
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/d0a84d4bf9f860b8a104abf5b9950827.png" group-title="Gà Vàng 24H",🟢 18:00 29/11 CD Llanes vs CD Covadonga [Titan] (flv)
-https://playback.livetl002.com/live/318q66hxl6x1qo9.flv
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/673ff7cb514eedd845ce10bd553656e2.png" group-title="Gà Vàng 24H",🟢 14:00 29/11 Jagiellonia Bialystok Youth vs Slask Wroclaw Youth [__BA_NAME__] (flv)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.flv
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/673ff7cb514eedd845ce10bd553656e2.png" group-title="Gà Vàng 24H",🟢 18:00 29/11 Jagiellonia Bialystok Youth vs Slask Wroclaw Youth [Naruto] (hls)
-https://playback.livetl002.com/live/n54qllh42652qvy.m3u8
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/ea9d7ca35cb0f46434bebad059622d1e.png" group-title="Gà Vàng 24H",🟢 14:15 29/11 CD Binefar vs Brea [__BA_NAME__] (hls)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.m3u8
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/673ff7cb514eedd845ce10bd553656e2.png" group-title="Gà Vàng 24H",🟢 18:00 29/11 Jagiellonia Bialystok Youth vs Slask Wroclaw Youth [Naruto] (flv)
-https://playback.livetl002.com/live/n54qllh42652qvy.flv
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/ea9d7ca35cb0f46434bebad059622d1e.png" group-title="Gà Vàng 24H",🟢 14:15 29/11 CD Binefar vs Brea [__BA_NAME__] (flv)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.flv
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/ea9d7ca35cb0f46434bebad059622d1e.png" group-title="Gà Vàng 24H",🟢 18:15 29/11 CD Binefar vs Brea [Đoàn Dự] (hls)
-https://playback.livetl002.com/live/pxwrxlhykdpwryk.m3u8
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/300d2ed19898f2eddd04134494d5639e.png" group-title="Gà Vàng 24H",🟢 14:30 29/11 Churriana de la Vega vs Marbelli [__BA_NAME__] (hls)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.m3u8
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/ea9d7ca35cb0f46434bebad059622d1e.png" group-title="Gà Vàng 24H",🟢 18:15 29/11 CD Binefar vs Brea [Đoàn Dự] (flv)
-https://playback.livetl002.com/live/pxwrxlhykdpwryk.flv
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/300d2ed19898f2eddd04134494d5639e.png" group-title="Gà Vàng 24H",🟢 14:30 29/11 Churriana de la Vega vs Marbelli [__BA_NAME__] (flv)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.flv
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/300d2ed19898f2eddd04134494d5639e.png" group-title="Gà Vàng 24H",🟢 18:30 29/11 Churriana de la Vega vs Marbelli [Rio] (hls)
-https://playback.livetl002.com/live/zp5rzghg80ypq82.m3u8
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/acab661cb0d29fbff3036d03313c2d2a.png" group-title="Gà Vàng 24H",🟢 14:30 29/11 CFJ Mollerussa vs FC L'escala [__BA_NAME__] (hls)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.m3u8
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/300d2ed19898f2eddd04134494d5639e.png" group-title="Gà Vàng 24H",🟢 18:30 29/11 Churriana de la Vega vs Marbelli [Rio] (flv)
-https://playback.livetl002.com/live/zp5rzghg80ypq82.flv
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/acab661cb0d29fbff3036d03313c2d2a.png" group-title="Gà Vàng 24H",🟢 14:30 29/11 CFJ Mollerussa vs FC L'escala [__BA_NAME__] (flv)
+#EXTVLCOPT:http-referrer=https://gavang1.org/
+https://playback.livetl004.com/live/_BA_TOPIC__.flv
