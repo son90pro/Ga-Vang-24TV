@@ -5,6 +5,8 @@ from datetime import datetime, timezone, timedelta
 
 FOOTBALL_API = "https://seo.alpro-api-service.com/v1/live-data"
 BASKETBALL_API = "https://seo.alpro-api-service.com/v1/bb-live-data"
+ODDS_API = "https://seo.alpro-api-service.com/v1/live-odds"
+
 OUTPUT_M3U = "playlist.m3u"
 GROUP_TITLE = "Gà Vàng 24H"
 VN_TZ = timezone(timedelta(hours=7))
@@ -17,8 +19,8 @@ def fetch_json(url):
             headers={
                 "User-Agent": "Mozilla/5.0 (Android 16; Mobile; rv:158.0) Gecko/158.0 Firefox/158.0",
                 "Referer": "https://gavangtvs.com/",
-                "Origin": "https://gavangtvs.com"
-            }
+                "Origin": "https://gavangtvs.com",
+            },
         )
         with urllib.request.urlopen(req, timeout=15) as response:
             return json.loads(response.read().decode("utf-8"))
@@ -27,7 +29,7 @@ def fetch_json(url):
         return None
 
 
-def normalize_url(val, base_domains=("https://seo.alpro-api-service.com", "https://gavangtvs.com")):
+def normalize_url(val):
     if not isinstance(val, str):
         return ""
     s = val.strip()
@@ -38,46 +40,46 @@ def normalize_url(val, base_domains=("https://seo.alpro-api-service.com", "https
     if s.startswith("http://") or s.startswith("https://"):
         return s
     if s.startswith("/"):
-        return base_domains[1] + s
+        return "https://gavangtvs.com" + s
     return ""
 
 
 def parse_vn_datetime(raw_time):
     """
-    Chuyển đổi mọi định dạng thời gian (int/float timestamp, chuỗi số, ISO string, DD/MM/YYYY...)
-    về datetime chuẩn múi giờ Việt Nam (UTC+7).
+    Chuyển timestamp hoặc chuỗi ngày giờ về chuẩn múi giờ Việt Nam (UTC+7).
     """
     if raw_time is None or raw_time == "":
         return None
 
-    # 1. Dạng số hoặc chuỗi số (epoch seconds / milliseconds)
-    if isinstance(raw_time, (int, float)) or (isinstance(raw_time, str) and re.fullmatch(r"\s*\d+(\.\d+)?\s*", raw_time)):
+    # Timestamp (seconds hoặc milliseconds)
+    if isinstance(raw_time, (int, float)) or (
+        isinstance(raw_time, str) and re.fullmatch(r"\s*\d+(\.\d+)?\s*", raw_time)
+    ):
         try:
             ts = float(raw_time)
-            if ts > 10**11:  # milliseconds
+            if ts > 10**11:
                 ts /= 1000.0
             if ts > 10**8:
                 return datetime.fromtimestamp(ts, tz=timezone.utc).astimezone(VN_TZ)
         except Exception:
             pass
 
-    # 2. Dạng chuỗi ngày giờ
     if isinstance(raw_time, str):
         s = raw_time.strip()
         if not s:
             return None
 
-        # Chuẩn hóa đuôi Z thành +00:00 để fromisoformat đọc được
-        iso_candidate = s.replace("Z", "+00:00")
+        # Chuẩn hóa ISO string (có Z hoặc +00:00...)
         try:
-            dt = datetime.fromisoformat(iso_candidate)
+            dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
             if dt.tzinfo is None:
-                # Nếu chuỗi không ghi timezone, mặc định hiểu là UTC hoặc VN tùy format
+                # Nếu API không ghi múi giờ, mặc định là UTC rồi đổi sang +07:00
                 dt = dt.replace(tzinfo=timezone.utc)
             return dt.astimezone(VN_TZ)
         except Exception:
             pass
 
+        now_vn = datetime.now(VN_TZ)
         fmts = [
             "%Y-%m-%d %H:%M:%S",
             "%Y-%m-%d %H:%M",
@@ -86,13 +88,13 @@ def parse_vn_datetime(raw_time):
             "%H:%M %d/%m/%Y",
             "%H:%M %d/%m",
         ]
-        now_vn = datetime.now(VN_TZ)
         for fmt in fmts:
             try:
                 dt = datetime.strptime(s, fmt)
                 if "%Y" not in fmt:
                     dt = dt.replace(year=now_vn.year)
-                return dt.replace(tzinfo=VN_TZ)
+                # Nếu định dạng không có timezone, coi là UTC rồi +7h
+                return dt.replace(tzinfo=timezone.utc).astimezone(VN_TZ)
             except Exception:
                 continue
 
@@ -132,15 +134,13 @@ def extract_team_name(team_obj):
         return ""
     if isinstance(team_obj, str):
         s = team_obj.strip()
-        if not s.startswith("http"):
-            return s
-        return ""
+        return "" if s.startswith("http") else s
     if isinstance(team_obj, dict):
-        priority_keys = [
+        keys = [
             "name", "team_name", "title", "display_name", "common_name",
-            "short_name", "club_name", "seo_name", "en_name", "vn_name", "name_vi", "name_en"
+            "short_name", "club_name", "seo_name", "name_vi", "vn_name", "name_en", "en_name"
         ]
-        for k in priority_keys:
+        for k in keys:
             val = team_obj.get(k)
             if isinstance(val, str) and val.strip() and not val.strip().startswith("http"):
                 return val.strip()
@@ -155,26 +155,16 @@ def extract_team_name(team_obj):
 def extract_teams(item):
     home_keys = [
         "home", "home_team", "homeTeam", "team1", "home_info", "homeInfo",
-        "host", "home_club", "home_name", "homeName"
+        "host", "home_club", "home_name", "homeName", "home_team_name"
     ]
     away_keys = [
         "away", "away_team", "awayTeam", "team2", "away_info", "awayInfo",
-        "guest", "away_club", "away_name", "awayName"
+        "guest", "away_club", "away_name", "awayName", "away_team_name"
     ]
 
-    home_raw = None
-    away_raw = None
+    home_raw = next((item.get(k) for k in home_keys if item.get(k)), None)
+    away_raw = next((item.get(k) for k in away_keys if item.get(k)), None)
 
-    for k in home_keys:
-        if item.get(k):
-            home_raw = item.get(k)
-            break
-    for k in away_keys:
-        if item.get(k):
-            away_raw = item.get(k)
-            break
-
-    # Trường hợp teams là list hoặc dict chứa home/away
     if (not home_raw or not away_raw) and isinstance(item.get("teams"), (list, dict)):
         teams = item["teams"]
         if isinstance(teams, list) and len(teams) >= 2:
@@ -187,10 +177,8 @@ def extract_teams(item):
     home = extract_team_name(home_raw)
     away = extract_team_name(away_raw)
 
-    # Quét dự phòng từ tiêu đề trận đấu
     if not home or not away:
-        title_keys = ["title", "name", "match_name", "matchTitle", "subject", "label", "slug"]
-        for tk in title_keys:
+        for tk in ["title", "name", "match_name", "matchTitle", "subject", "label", "slug"]:
             tv = item.get(tk)
             if isinstance(tv, str) and tv.strip():
                 for sep in [" vs ", " VS ", " Vs ", " v ", " - ", " – ", " — "]:
@@ -209,17 +197,13 @@ def extract_teams(item):
 
 
 def extract_logo(item, home_raw, away_raw):
-    logo_keys = [
-        "logo", "image", "img", "flag", "badge", "icon", "avatar",
-        "thumb", "thumbnail", "pic", "picture", "url"
-    ]
-    direct_logo_keys = [
-        "home_logo", "homeLogo", "home_icon", "homeIcon", "home_flag", "home_image",
-        "team1_logo", "away_logo", "awayLogo", "away_icon", "awayIcon", "away_flag", "away_image",
-        "team2_logo", "match_logo", "cover"
+    logo_keys = ["logo", "image", "img", "flag", "badge", "icon", "avatar", "thumb", "thumbnail", "url"]
+    direct_keys = [
+        "home_logo", "homeLogo", "home_icon", "homeIcon", "home_flag", "home_image", "team1_logo",
+        "away_logo", "awayLogo", "away_icon", "awayIcon", "away_flag", "away_image", "team2_logo",
+        "match_logo", "cover"
     ]
 
-    # 1. Tìm trong home_raw / away_raw
     for obj in [home_raw, away_raw]:
         if isinstance(obj, dict):
             for k in logo_keys:
@@ -231,13 +215,11 @@ def extract_logo(item, home_raw, away_raw):
             if u:
                 return u
 
-    # 2. Tìm các key logo riêng trên item
-    for k in direct_logo_keys:
+    for k in direct_keys:
         u = normalize_url(item.get(k))
         if u:
             return u
 
-    # 3. Tìm trên chính item
     for k in logo_keys:
         u = normalize_url(item.get(k))
         if u:
@@ -246,75 +228,173 @@ def extract_logo(item, home_raw, away_raw):
     return ""
 
 
-def extract_streams_and_casters(item, match_id, default_caster):
-    entries = []
-    raw_streams = (
-        item.get("streams")
-        or item.get("play_urls")
-        or item.get("playUrls")
-        or item.get("links")
-        or item.get("channels")
-        or item.get("casters")
-        or item.get("live_urls")
-    )
+def collect_match_dicts(node, found=None):
+    """Dò đệ quy để tìm mọi dict chứa match_id / id trận đấu."""
+    if found is None:
+        found = []
+    if isinstance(node, list):
+        for elem in node:
+            collect_match_dicts(elem, found)
+    elif isinstance(node, dict):
+        has_id = any(k in node for k in ("match_id", "matchId", "event_id"))
+        has_match_fields = any(
+            k in node for k in ("home", "home_team", "away", "away_team", "start_time", "match_time", "title", "name")
+        )
+        if has_id or (has_match_fields and "id" in node):
+            found.append(node)
+        for v in node.values():
+            if isinstance(v, (dict, list)):
+                collect_match_dicts(v, found)
+    return found
 
-    if isinstance(raw_streams, list) and raw_streams:
-        for s in raw_streams:
-            if isinstance(s, dict):
-                caster = (
-                    s.get("caster")
-                    or s.get("commentator")
-                    or s.get("blv")
-                    or s.get("caster_name")
-                    or s.get("nick")
-                    or s.get("name")
-                    or default_caster
-                )
-                url = (
-                    s.get("url")
-                    or s.get("m3u8")
-                    or s.get("hls")
-                    or s.get("flv")
-                    or s.get("play_url")
-                    or s.get("stream_url")
-                )
-                u = normalize_url(url)
-                if u:
-                    entries.append((str(caster).strip() or default_caster, u))
-            elif isinstance(s, str):
-                u = normalize_url(s)
-                if u:
-                    entries.append((default_caster, u))
 
-    if entries:
-        return entries
+def build_odds_map(odds_data):
+    """Tạo dict tra cứu nhanh theo match_id từ /v1/live-odds."""
+    odds_map = {}
+    if not isinstance(odds_data, dict):
+        return odds_map
+    items = odds_data.get("live_odds")
+    if not isinstance(items, list):
+        return odds_map
 
-    return [
-        (default_caster, f"https://playback.livetl002.com/live/{match_id}.m3u8"),
-        (default_caster, f"https://playback.livetl002.com/live/{match_id}.flv"),
+    for entry in items:
+        if not isinstance(entry, dict):
+            continue
+        mid = str(entry.get("match_id") or "").strip()
+        if not mid:
+            continue
+        raw_odds = entry.get("odds")
+        parsed_odds = {}
+        if isinstance(raw_odds, str) and raw_odds.strip():
+            try:
+                parsed_odds = json.loads(raw_odds)
+            except Exception:
+                parsed_odds = {}
+        elif isinstance(raw_odds, dict):
+            parsed_odds = raw_odds
+        odds_map[mid] = parsed_odds
+    return odds_map
+
+
+def parse_matches(data, odds_map):
+    results = []
+    match_list = collect_match_dicts(data)
+    if not match_list:
+        return results
+
+    default_casters = [
+        "CRIS", "Siêu", "KAYTI", "A Long", "Khang Hi",
+        "Wem By", "Titan", "Naruto", "Đoàn Dự", "Rio"
     ]
 
+    for idx, item in enumerate(match_list):
+        status = str(item.get("status_name") or item.get("status") or "").upper()
+        if status in {"FT", "FINISHED", "ENDED"}:
+            continue
 
-def find_match_list(data):
-    if isinstance(data, list):
-        return data
-    if isinstance(data, dict):
-        for k in ["data", "matches", "list", "items", "events", "live_matches", "result"]:
-            v = data.get(k)
-            if isinstance(v, list):
-                return v
-            if isinstance(v, dict):
-                for sub_v in v.values():
-                    if isinstance(sub_v, list):
-                        return sub_v
-        for v in data.values():
-            if isinstance(v, list):
-                return v
-    return []
+        match_id = item.get("match_id") or item.get("id") or item.get("matchId") or item.get("event_id")
+        format_match_id = str(match_id).strip() if match_id else None
+        if not format_match_id:
+            continue
+
+        home, away, home_raw, away_raw = extract_teams(item)
+        logo = extract_logo(item, home_raw, away_raw)
+
+        raw_time = (
+            item.get("start_time")
+            or item.get("startTime")
+            or item.get("match_time")
+            or item.get("matchTime")
+            or item.get("timestamp")
+            or item.get("time")
+            or item.get("kickoff")
+        )
+        time_str = format_match_time(raw_time)
+        status_icon = get_status_icon(item, raw_time)
+
+        caster = str(
+            item.get("caster")
+            or item.get("commentator")
+            or item.get("blv")
+            or item.get("caster_name")
+            or default_casters[idx % len(default_casters)]
+        ).strip()
+
+        results.append({
+            "match_id": format_match_id,
+            "home": home,
+            "away": away,
+            "logo": logo,
+            "caster": caster,
+            "time": time_str,
+            "status_icon": status_icon,
+            "has_odds": format_match_id in odds_map,
+        })
+
+    return results
 
 
-def parse_matches(data):
-    results = []
+def generate_m3u():
+    football_data = fetch_json(FOOTBALL_API)
+    basketball_data = fetch_json(BASKETBALL_API)
+    odds_data = fetch_json(ODDS_API)
+
+    # Debug mẫu cấu trúc dữ liệu đầu tiên để dễ kiểm tra nếu còn thiếu field
+    if isinstance(football_data, dict):
+        print("Top keys FOOTBALL_API:", list(football_data.keys()))
+        sample_matches = collect_match_dicts(football_data)
+        if sample_matches:
+            print("Sample match keys:", list(sample_matches[0].keys()))
+            print("Sample match preview:", json.dumps(sample_matches[0], ensure_ascii=False)[:600])
+
+    odds_map = build_odds_map(odds_data)
+    print(f"Đã tải {len(odds_map)} mã trận từ /v1/live-odds.")
+
+    matches = []
+    matches.extend(parse_matches(football_data, odds_map))
+    matches.extend(parse_matches(basketball_data, odds_map))
+
+    seen_ids = set()
+    unique_matches = []
+    for m in matches:
+        if m["match_id"] not in seen_ids:
+            seen_ids.add(m["match_id"])
+            unique_matches.append(m)
+
+    m3u_lines = ["#EXTM3U", ""]
+    total_channels = 0
+
+    for m in unique_matches:
+        m_id = m["match_id"]
+        home = m["home"]
+        away = m["away"]
+        logo = m["logo"]
+        caster = m["caster"]
+        time_str = m["time"]
+        status_icon = m["status_icon"]
+
+        streams = [
+            ("hls", f"https://playback.livetl002.com/live/{m_id}.m3u8"),
+            ("flv", f"https://playback.livetl002.com/live/{m_id}.flv"),
+        ]
+
+        for stype, surl in streams:
+            title = f"{status_icon} {time_str} {home} vs {away} [{caster}] ({stype})"
+            extinf_line = f'#EXTINF:-1 tvg-logo="{logo}" group-title="{GROUP_TITLE}",{title}'
+            m3u_lines.append(extinf_line)
+            m3u_lines.append(surl)
+            m3u_lines.append("")
+            total_channels += 1
+
+    with open(OUTPUT_M3U, "w", encoding="utf-8") as f:
+        f.write("\n".join(m3u_lines).strip() + "\n")
+
+    print(f"Đã cập nhật thành công {len(unique_matches)} trận ({total_channels} luồng) vào file {OUTPUT_M3U}!")
+
+
+if __name__ == "__main__":
+    generate_m3u()
+    = []
     match_list = find_match_list(data)
     if not match_list:
         return results
