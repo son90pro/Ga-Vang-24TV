@@ -19,9 +19,7 @@ REFERER_URL = "https://gavang1.org/"
 ORIGIN_URL = "https://gavang1.org"
 VN_TZ = timezone(timedelta(hours=7))
 
-# Nếu timestamp từ data-match-time bị lệch so với giờ thực tế trên web, chỉnh OFFSET_HOURS
 TIMESTAMP_OFFSET_HOURS = 4
-
 ALLOWED_PROTOCOLS = ("hls", "flv")
 
 VI_CASTER_HINTS = (
@@ -40,7 +38,7 @@ FOOTBALL_LIVE_STATUSES = {"1H", "2H", "HT", "ET", "PEN", "LIVE", "IN_PLAY", "PLA
 END_STATUSES = {"FT", "FINISHED", "ENDED", "CANC", "CANCELLED", "POST", "ABD"}
 
 
-def fetch_text(url):
+def fetch_text(url, quiet_404=False):
     if not url:
         return ""
     try:
@@ -52,8 +50,13 @@ def fetch_text(url):
                 "Origin": ORIGIN_URL,
             },
         )
-        with urllib.request.urlopen(req, timeout=20) as resp:
+        with urllib.request.urlopen(req, timeout=15) as resp:
             return resp.read().decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as e:
+        if quiet_404 and e.code == 404:
+            return ""
+        print(f"Lỗi tải {url}: {e}")
+        return ""
     except Exception as e:
         print(f"Lỗi tải {url}: {e}")
         return ""
@@ -78,10 +81,6 @@ def normalize_url(url):
 
 
 def resolve_vn_datetime(ts_str="", fallback_time_text=""):
-    """
-    Ưu tiên giờ/ngày hiển thị trên thẻ trận (VD: 18:30 • 29/11),
-    nếu không có mới dùng data-match-time (quy đổi UTC+7 + bù lệch giờ nếu cần).
-    """
     now_vn = datetime.now(VN_TZ)
 
     if fallback_time_text:
@@ -114,7 +113,6 @@ def resolve_vn_datetime(ts_str="", fallback_time_text=""):
 
 
 def is_in_target_window_vn(dt_vn, is_live):
-    """Lấy các trận đang diễn ra hoặc diễn ra trong hôm nay & ngày mai (UTC+7)."""
     if is_live or not dt_vn:
         return True
     now_vn = datetime.now(VN_TZ)
@@ -135,7 +133,6 @@ def caster_priority_score(name):
 
 
 def fetch_status_maps():
-    """Trả về (football_status_map, basketball_status_map, basketball_ids_set)."""
     fb_map = {}
     bb_map = {}
     bb_ids = set()
@@ -172,8 +169,8 @@ def fetch_status_maps():
     return fb_map, bb_map, bb_ids
 
 
-def extract_live_content_from_api(api_url):
-    raw = fetch_text(api_url)
+def extract_live_content_from_api(api_url, quiet_404=False):
+    raw = fetch_text(api_url, quiet_404=quiet_404)
     if not raw:
         return ""
     try:
@@ -188,14 +185,13 @@ def extract_live_content_from_api(api_url):
 
 
 def extract_html_blobs():
-    """Trả về danh sách (html_blob, forced_sport) cho bóng đá và bóng rổ."""
     blobs = []
 
-    fb_html = extract_live_content_from_api(FB_CONTENT_API)
+    fb_html = extract_live_content_from_api(FB_CONTENT_API, quiet_404=False)
     if fb_html:
         blobs.append((fb_html, "football"))
 
-    bb_html = extract_live_content_from_api(BB_CONTENT_API)
+    bb_html = extract_live_content_from_api(BB_CONTENT_API, quiet_404=True)
     if bb_html:
         blobs.append((bb_html, "basketball"))
 
@@ -404,12 +400,12 @@ def collect_match_streams_playwright(page, match_obj):
     page.on("response", handle_response)
 
     try:
-        page.goto(match_url, wait_until="domcontentloaded", timeout=25000)
+        page.goto(match_url, wait_until="domcontentloaded", timeout=15000)
         try:
-            page.wait_for_selector(".commentator-card", timeout=7000)
+            page.wait_for_selector(".commentator-card", timeout=4000)
         except Exception:
             pass
-        page.wait_for_timeout(1200)
+        page.wait_for_timeout(700)
 
         cards = page.locator(".commentator-card")
         count = cards.count()
@@ -488,6 +484,12 @@ def generate_m3u():
             user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             extra_http_headers={"Referer": REFERER_URL, "Origin": ORIGIN_URL},
         )
+        context.route(
+            "**/*",
+            lambda route: route.abort()
+            if route.request.resource_type in {"image", "media", "font"}
+            else route.continue_(),
+        )
         page = context.new_page()
 
         for m in unique_matches:
@@ -529,4 +531,4 @@ def generate_m3u():
 
 if __name__ == "__main__":
     generate_m3u()
-            
+    
