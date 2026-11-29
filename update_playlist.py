@@ -92,8 +92,7 @@ def parse_matches_from_html(html_content, status_map):
     if not html_content:
         return matches
 
-    # Tách từng block <div ... class="...match-card..." ...>
-    card_starts = [m.start() for m in re.finditer(r'<div\b[^>]*\bmatch-card\b[^>]*>', html_content)]
+    card_starts = [m.start() for m in re.finditer(r"<div\b[^>]*\bmatch-card\b[^>]*>", html_content)]
     if not card_starts:
         return matches
 
@@ -124,7 +123,6 @@ def parse_matches_from_html(html_content, status_map):
         time_box_text = clean_text(m_time_box.group(1)) if m_time_box else ""
         time_str = format_vn_time(ts_val, time_box_text)
 
-        # Lấy tên đội nhà & đội khách
         home = ""
         away = ""
         m_home = re.search(r'class=["\'][^"\']*bals-home-team-name[^"\']*["\'][^>]*>(.*?)</div>', block, re.S)
@@ -134,7 +132,6 @@ def parse_matches_from_html(html_content, status_map):
         if m_away:
             away = clean_text(m_away.group(1))
 
-        # Dự phòng lấy từ data-title nếu thiếu
         if not home or not away:
             m_title = re.search(r'data-title=["\']([^"\']+)["\']', block)
             if m_title:
@@ -148,20 +145,18 @@ def parse_matches_from_html(html_content, status_map):
         home = home or "Đội Nhà"
         away = away or "Đội Khách"
 
-        # Lấy logo đội nhà (ưu tiên data-src thật, bỏ qua ảnh placeholder data:image/gif)
         logo = ""
         imgs = re.findall(r"<img\b[^>]*>", block, re.I)
         for img_tag in imgs:
             if "competition/" in img_tag.lower() or 'alt="League"' in img_tag:
                 continue
             m_dsrc = re.search(r'data-src=["\']([^"\']+)["\']', img_tag, re.I)
-            m_src = re.search(r'\bsrc=["\']([^"\']+)["\']', img_tag, re.I)
+            m_src = re.search(r"\bsrc=[\"']([^\"']+)[\"']", img_tag, re.I)
             candidate = normalize_url(m_dsrc.group(1) if m_dsrc else (m_src.group(1) if m_src else ""))
             if candidate and ("/team/" in candidate or candidate.startswith("http")):
                 logo = candidate
                 break
 
-        # Chấm xanh 🟢 nếu đang đá / đã có phút thi đấu, chấm đỏ 🔴 nếu chưa đá
         is_live = status in {"1H", "2H", "HT", "ET", "PEN", "LIVE", "IN_PLAY", "PLAYING", "PS"} or bool(
             re.search(r"bg-gradient-red|LIVE|phút|\d+'", block, re.I)
         )
@@ -212,4 +207,23 @@ def generate_m3u():
         title_base = f'{m["status_icon"]} {m["time"]} {m["home"]} vs {m["away"]} [{m["caster"]}]'
 
         streams = [
-            ("hls", f"
+            ("hls", f"https://playback.livetl002.com/live/{mid}.m3u8"),
+            ("flv", f"https://playback.livetl002.com/live/{mid}.flv"),
+        ]
+
+        for stype, surl in streams:
+            extinf = f'#EXTINF:-1 tvg-logo="{m["logo"]}" group-title="{GROUP_TITLE}",{title_base} ({stype})'
+            m3u_lines.append(extinf)
+            m3u_lines.append(surl)
+            m3u_lines.append("")
+            total_channels += 1
+
+    with open(OUTPUT_M3U, "w", encoding="utf-8") as f:
+        f.write("\n".join(m3u_lines).strip() + "\n")
+
+    print(f"Đã cập nhật thành công {len(unique_matches)} trận ({total_channels} luồng) vào {OUTPUT_M3U}!")
+
+
+if __name__ == "__main__":
+    generate_m3u()
+    
