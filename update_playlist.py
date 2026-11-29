@@ -6,12 +6,14 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 
 UPDATE_CONTENT_API = "https://gavang1.org/wp-json/ba/v1/update-content"
+MATCH_DETAILS_API = "https://seo.alpro-api-service.com/v1/match-details"
 LIVE_DATA_API = "https://seo.alpro-api-service.com/v1/live-data"
 BB_LIVE_DATA_API = "https://seo.alpro-api-service.com/v1/bb-live-data"
 
 OUTPUT_M3U = "playlist.m3u"
 GROUP_TITLE = "Gà Vàng 24H"
 REFERER_URL = "https://gavang1.org/"
+ORIGIN_URL = "https://gavang1.org"
 VN_TZ = timezone(timedelta(hours=7))
 
 
@@ -24,7 +26,7 @@ def fetch_text(url):
             headers={
                 "User-Agent": "Mozilla/5.0 (Android 16; Mobile; rv:158.0) Gecko/158.0 Firefox/158.0",
                 "Referer": REFERER_URL,
-                "Origin": "https://gavang1.org",
+                "Origin": ORIGIN_URL,
             },
         )
         with urllib.request.urlopen(req, timeout=20) as resp:
@@ -50,10 +52,10 @@ def normalize_url(url):
     return u
 
 
-def format_vn_time(ts_str, fallback_time_text=""):
-    if ts_str:
+def format_vn_time(ts_val=None, fallback_time_text=""):
+    if ts_val:
         try:
-            ts = int(float(ts_str))
+            ts = int(float(ts_val))
             if ts > 10**11:
                 ts //= 1000
             if ts > 10**8:
@@ -64,9 +66,23 @@ def format_vn_time(ts_str, fallback_time_text=""):
     if fallback_time_text:
         m = re.search(r"(\d{1,2}:\d{2})\s*[•·\-|]?\s*(\d{1,2}/\d{1,2})", fallback_time_text)
         if m:
-            return f"{m.group(1).zfill(5)} {m.group(2)}"
+            hh, mm = m.group(1).split(":")
+            return f"{int(hh):02d}:{int(mm):02d} {m.group(2)}"
 
     return datetime.now(VN_TZ).strftime("%H:%M %d/%m")
+
+
+def fetch_match_details(match_id):
+    if not match_id:
+        return {}
+    raw = fetch_text(f"{MATCH_DETAILS_API}?uuid={urllib.parse.quote(match_id)}&lang=en")
+    if not raw:
+        return {}
+    try:
+        data = json.loads(raw)
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
 
 
 def fetch_live_status_map():
@@ -91,23 +107,35 @@ def fetch_live_status_map():
     return status_map
 
 
-def parse_commentator_cards(match_html, match_id, default_caster):
+def parse_commentator_cards(match_html):
     """
     Trích xuất danh sách (caster, stype, stream_url) từ các thẻ .commentator-card
-    trong HTML trang chi tiết trận đấu.
+    chứa dữ liệu BLV và data-embed thật.
     """
     results = []
     if not match_html:
         return results
 
-    cards = re.findall(r'<div\b[^>]*class=["\'][^"\']*commentator-card[^"\']*["\'][^>]*>.*?</div>', match_html, re.S | re.I)
+    cards = re.findall(
+        r'<div\b[^>]*class=["\'][^"\']*commentator-card[^"\']*["\'][^>]*>.*?</div>',
+        match_html,
+        re.S | re.I,
+    )
     for card in cards:
         m_name = re.search(r'data-stream-name=["\']([^"\']+)["\']', card, re.I)
         if m_name:
             caster = html.unescape(m_name.group(1)).strip()
         else:
-            m_span = re.search(r'<span\b[^>]*class=["\'][^"\']*text-white[^"\']*["\'][^>]*>(.*?)</span>', card, re.S | re.I)
-            caster = clean_text(m_span.group(1)) if m_span else default_caster
+            m_span = re.search(
+                r'<span\b[^>]*class=["\'][^"\']*text-white[^"\']*["\'][^>]*>(.*?)</span>',
+                card,
+                re.S | re.I,
+            )
+            caster = clean_text(m_span.group(1)) if m_span else ""
+
+        # Bỏ qua thẻ template chưa render hoặc tên rỗng
+        if not caster or "_BA_" in caster or "{{" in caster:
+            continue
 
         m_embed = re.search(r'data-embed=["\']([^"\']+)["\']', card, re.I)
         hls_url = ""
@@ -118,25 +146,23 @@ def parse_commentator_cards(match_html, match_id, default_caster):
             parsed = urllib.parse.urlparse(embed_raw)
             qs = urllib.parse.parse_qs(parsed.query)
             if qs.get("hls"):
-                hls_url = qs["hls"][0].strip()
+                hls_url = normalize_url(qs["hls"][0])
             if qs.get("flv"):
-                flv_url = qs["flv"][0].strip()
+                flv_url = normalize_url(qs["flv"][0])
 
-        if not hls_url or not flv_url:
+        if not hls_url and not flv_url:
             m_topic = re.search(r'data-topic-id=["\']([^"\']+)["\']', card, re.I)
             stream_id = ""
             if m_topic and "_" in m_topic.group(1):
                 stream_id = m_topic.group(1).split("_", 1)[1].strip()
             if stream_id:
-                if not hls_url:
-                    hls_url = f"https://playback.livetl004.com/live/{stream_id}.m3u8"
-                if not flv_url:
-                    flv_url = f"https://playback.livetl004.com/live/{stream_id}.flv"
+                hls_url = f"https://playback.livetl005.com/live/{stream_id}.m3u8"
+                flv_url = f"https://playback.livetl005.com/live/{stream_id}.flv"
 
         if hls_url:
-            results.append((caster or default_caster, "hls", hls_url))
+            results.append((caster, "hls", hls_url))
         if flv_url:
-            results.append((caster or default_caster, "flv", flv_url))
+            results.append((caster, "flv", flv_url))
 
     return results
 
@@ -155,12 +181,7 @@ def parse_matches_from_html(html_content, status_map):
         end = card_starts[i + 1] if i + 1 < len(card_starts) else len(html_content)
         blocks.append(html_content[start:end])
 
-    default_casters = [
-        "CRIS", "Siêu", "KAYTI", "A Long", "Khang Hi",
-        "Wem By", "Titan", "Naruto", "Đoàn Dự", "Rio"
-    ]
-
-    for idx, block in enumerate(blocks):
+    for block in blocks:
         m_id = re.search(r'data-match-id=["\']([^"\']+)["\']', block)
         if not m_id:
             continue
@@ -170,7 +191,6 @@ def parse_matches_from_html(html_content, status_map):
         if status in {"FT", "FINISHED", "ENDED", "CANC", "CANCELLED"}:
             continue
 
-        # Lấy link trang chi tiết trận đấu nếu có
         m_href = re.search(r'<a\b[^>]*href=["\']([^"\']+)["\']', block, re.I)
         match_url = normalize_url(m_href.group(1)) if m_href else ""
 
@@ -179,7 +199,6 @@ def parse_matches_from_html(html_content, status_map):
 
         m_time_box = re.search(r'class=["\'][^"\']*bals-match-time[^"\']*["\'][^>]*>(.*?)</div>', block, re.S)
         time_box_text = clean_text(m_time_box.group(1)) if m_time_box else ""
-        time_str = format_vn_time(ts_val, time_box_text)
 
         home = ""
         away = ""
@@ -219,7 +238,6 @@ def parse_matches_from_html(html_content, status_map):
             re.search(r"bg-gradient-red|LIVE|phút|\d+'", block, re.I)
         )
         status_icon = "🟢" if is_live else "🔴"
-        default_caster = default_casters[idx % len(default_casters)]
 
         matches.append({
             "match_id": match_id,
@@ -227,9 +245,9 @@ def parse_matches_from_html(html_content, status_map):
             "home": home,
             "away": away,
             "logo": logo,
-            "time": time_str,
+            "ts_val": ts_val,
+            "time_box_text": time_box_text,
             "status_icon": status_icon,
-            "default_caster": default_caster,
         })
 
     return matches
@@ -262,21 +280,23 @@ def generate_m3u():
 
     for m in unique_matches:
         mid = m["match_id"]
-        match_html = fetch_text(m["match_url"]) if m["match_url"] else ""
-        streams = parse_commentator_cards(match_html, mid, m["default_caster"])
+        details = fetch_match_details(mid)
+        detail_ts = details.get("match_time") or details.get("kick_off_timestamp") or m["ts_val"]
+        time_str = format_vn_time(detail_ts, m["time_box_text"])
 
-        # Dự phòng nếu trang chi tiết không trả về .commentator-card qua GET trực tiếp
+        match_html = fetch_text(m["match_url"]) if m["match_url"] else ""
+        streams = parse_commentator_cards(match_html)
+
+        # Chỉ xuất luồng nếu tìm thấy luồng thật từ .commentator-card
         if not streams:
-            streams = [
-                (m["default_caster"], "hls", f"https://playback.livetl004.com/live/{mid}.m3u8"),
-                (m["default_caster"], "flv", f"https://playback.livetl004.com/live/{mid}.flv"),
-            ]
+            continue
 
         for caster, stype, surl in streams:
-            title = f'{m["status_icon"]} {m["time"]} {m["home"]} vs {m["away"]} [{caster}] ({stype})'
+            title = f'{m["status_icon"]} {time_str} {m["home"]} vs {m["away"]} [{caster}] ({stype})'
             extinf = f'#EXTINF:-1 tvg-logo="{m["logo"]}" group-title="{GROUP_TITLE}",{title}'
             m3u_lines.append(extinf)
             m3u_lines.append(f"#EXTVLCOPT:http-referrer={REFERER_URL}")
+            m3u_lines.append(f"#EXTVLCOPT:http-origin={ORIGIN_URL}")
             m3u_lines.append(surl)
             m3u_lines.append("")
             total_channels += 1
