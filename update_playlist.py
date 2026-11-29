@@ -7,6 +7,7 @@ from datetime import datetime, timedelta, timezone
 from playwright.sync_api import sync_playwright
 
 UPDATE_CONTENT_API = "https://gavang1.org/wp-json/ba/v1/update-content"
+HOME_URL = "https://gavang1.org/"
 LIVE_DATA_API = "https://seo.alpro-api-service.com/v1/live-data"
 BB_LIVE_DATA_API = "https://seo.alpro-api-service.com/v1/bb-live-data"
 
@@ -17,17 +18,18 @@ REFERER_URL = "https://gavang1.org/"
 ORIGIN_URL = "https://gavang1.org"
 VN_TZ = timezone(timedelta(hours=7))
 
-# Chỉ lấy luồng "hls" để tránh nhân đôi danh sách; đổi thành ("hls", "flv") nếu muốn lấy cả hai
-ALLOWED_PROTOCOLS = ("hls",)
+# Lấy cả HLS và FLV để bổ sung đầy đủ luồng phát cho từng trận
+ALLOWED_PROTOCOLS = ("hls", "flv")
 
-# Từ khóa nhận diện BLV / luồng tiếng Việt
+# Ưu tiên BLV tiếng Việt; không loại nhầm các tên BLV mới
 VI_CASTER_HINTS = (
     "cris", "cá mập", "siêu quậy", "kayti", "a long", "khang hi",
     "wem by", "titan", "naruto", "đoàn dự", "rio", "blv", "tiếng việt",
     "việt", "bình luận", "sơn", "hải", "minh", "tuấn", "nam", "huy",
-    "quân", "khoa", "đạt", "phong", "linh", "hoàng", "dũng", "thắng"
+    "quân", "khoa", "đạt", "phong", "linh", "hoàng", "dũng", "thắng",
+    "tùng", "long", "phúc", "anh", "em", "chú", "bác", "cá", "gà"
 )
-NON_VI_EXACT = {"en", "eng", "english", "vn-en", "clean", "raw", "no caster", "n/a"}
+STRICT_NON_VI = {"en", "eng", "english", "clean", "raw", "no caster", "n/a", "off-air", "offline"}
 
 
 def fetch_text(url):
@@ -62,6 +64,8 @@ def normalize_url(url):
         return ""
     if u.startswith("//"):
         return "https:" + u
+    if u.startswith("/"):
+        return urllib.parse.urljoin(REFERER_URL, u)
     return u
 
 
@@ -96,26 +100,34 @@ def parse_match_datetime_vn(ts_str, fallback_time_text=""):
     return None
 
 
-def is_today_or_tomorrow_vn(dt_vn, is_live):
-    """Lấy các trận đang diễn ra hoặc diễn ra trong hôm nay & ngày mai (UTC+7)."""
-    if is_live:
-        return True
-    if not dt_vn:
+def is_in_target_window_vn(dt_vn, is_live):
+    """
+    Lấy các trận đang diễn ra hoặc nằm trong hôm nay & ngày mai (UTC+7).
+    Chừa biên -6h để không mất trận do lệch mốc thời gian trên card.
+    """
+    if is_live or not dt_vn:
         return True
     now_vn = datetime.now(VN_TZ)
-    start_today = now_vn.replace(hour=0, minute=0, second=0, microsecond=0)
-    end_tomorrow = start_today + timedelta(days=2)
-    return start_today <= dt_vn < end_tomorrow
+    start_window = now_vn.replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(hours=6)
+    end_window = now_vn.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=2)
+    return start_window <= dt_vn < end_window
 
 
-def is_vietnamese_caster(name):
+def caster_priority_score(name):
+    """
+    Điểm ưu tiên BLV tiếng Việt:
+    2: Có dấu tiếng Việt hoặc thuộc hint tiếng Việt
+    1: Tên BLV hợp lệ khác (không phải nhãn tiếng Anh thuần túy)
+    0: Nhãn tiếng Anh thuần túy / placeholder
+    """
     n = (name or "").strip().lower()
-    if not n or n in NON_VI_EXACT:
-        return False
-    # Có dấu tiếng Việt hoặc nằm trong danh sách hint / tên BLV tiếng Việt
+    if not n or "_ba_" in n or "{{" in n or n in STRICT_NON_VI:
+        return 0
     if re.search(r"[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]", n):
-        return True
-    return any(h in n for h in VI_CASTER_HINTS)
+        return 2
+    if any(h in n for h in VI_CASTER_HINTS):
+        return 2
+    return 1
 
 
 def fetch_live_status_map():
@@ -138,6 +150,29 @@ def fetch_live_status_map():
             if mid:
                 status_map[mid] = str(row.get("status_name") or row.get("status") or "").strip().upper()
     return status_map
+
+
+def extract_html_blobs():
+    """Thu thập tất cả các chuỗi HTML chứa .match-card từ update-content và trang chủ."""
+    blobs = []
+    raw_content = fetch_text(UPDATE_CONTENT_API)
+    if raw_content:
+        try:
+            payload = json.loads(raw_content)
+            if isinstance(payload, dict):
+                for v in payload.values():
+                    if isinstance(v, str) and "match-card" in v:
+                        blobs.append(v)
+            else:
+                blobs.append(raw_content)
+        except Exception:
+            blobs.append(raw_content)
+
+    home_html = fetch_text(HOME_URL)
+    if home_html and "match-card" in home_html:
+        blobs.append(home_html)
+
+    return blobs
 
 
 def parse_matches_from_html(html_content, status_map):
@@ -164,7 +199,6 @@ def parse_matches_from_html(html_content, status_map):
         if status in {"FT", "FINISHED", "ENDED", "CANC", "CANCELLED", "POST"}:
             continue
 
-        # Xác định môn thể thao: bóng rổ vs bóng đá
         m_sport = re.search(r'data-sport=["\']([^"\']+)["\']', block, re.I)
         sport_raw = (m_sport.group(1) if m_sport else "").lower()
         is_basketball = (
@@ -173,7 +207,6 @@ def parse_matches_from_html(html_content, status_map):
             or bool(re.search(r"basketball|nba|cba|euroleague|bóng rổ", block, re.I))
         )
 
-        # Kiểm tra trận Hot
         m_accent = re.search(r'data-accent=["\']([^"\']+)["\']', block, re.I)
         accent_val = (m_accent.group(1) if m_accent else "").lower()
         is_hot = (
@@ -232,7 +265,7 @@ def parse_matches_from_html(html_content, status_map):
         )
         status_icon = "🟢" if is_live else "🔴"
 
-        if not is_today_or_tomorrow_vn(dt_vn, is_live):
+        if not is_in_target_window_vn(dt_vn, is_live):
             continue
 
         matches.append({
@@ -249,8 +282,6 @@ def parse_matches_from_html(html_content, status_map):
             "is_basketball": is_basketball,
         })
 
-    # Ưu tiên trận Hot và trận đang Live lên trước
-    matches.sort(key=lambda x: (0 if (x["is_hot"] or x["is_live"]) else 1, x["dt_sort"]))
     return matches
 
 
@@ -277,50 +308,67 @@ def extract_streams_from_embed(embed_url):
     return found
 
 
-def collect_match_streams_playwright(page, match_url):
+def collect_match_streams_playwright(page, match_obj):
     """
-    Trả về danh sách các luồng đã khử trùng lặp:
-    [(caster, stype, surl, stream_id, is_vi), ...]
+    Lấy đầy đủ luồng phát cho 1 trận:
+    - Ưu tiên các thẻ .commentator-card (có tên BLV & data-embed)
+    - Bổ sung từ response mạng (.m3u8/.flv) hoặc iframe nếu chưa đủ luồng
+    - Khử trùng lặp theo (caster, sid, stype) thay vì xóa nhầm các BLV khác nhau
     """
+    match_url = match_obj.get("match_url", "")
+    match_id = match_obj.get("match_id", "")
     if not match_url:
         return []
 
-    raw_items = []
-    seen_stream_keys = set()
+    items = []
+    seen_local = set()
+    captured_media = []
 
-    def add_item(caster, stype, surl):
+    def add_stream(caster, stype, surl):
         stype = (stype or "").lower()
         if stype not in ALLOWED_PROTOCOLS:
             return
         clean_u = normalize_url(surl)
         if not clean_u:
             return
-        sid = extract_stream_id_from_url(clean_u)
         caster_clean = re.sub(r"\s+", " ", (caster or "").strip())
-        if not caster_clean or "_BA_" in caster_clean or "{{" in caster_clean:
+        score = caster_priority_score(caster_clean)
+        if score == 0 and caster_clean.lower() in STRICT_NON_VI:
             return
+        if not caster_clean or "_ba_" in caster_clean.lower() or "{{" in caster_clean:
+            caster_clean = "BLV"
+            score = 1
 
-        # Khử trùng theo stream_id + protocol (nếu có stream_id), hoặc theo URL
-        dedup_key = f"{sid}:{stype}" if sid else clean_u
-        if dedup_key in seen_stream_keys:
+        sid = extract_stream_id_from_url(clean_u)
+        key = f"{caster_clean.lower()}|{sid or clean_u}|{stype}"
+        if key in seen_local:
             return
-        seen_stream_keys.add(dedup_key)
+        seen_local.add(key)
 
-        raw_items.append({
+        items.append({
             "caster": caster_clean,
             "stype": stype,
             "surl": clean_u,
             "sid": sid,
-            "is_vi": is_vietnamese_caster(caster_clean),
+            "score": score,
         })
+
+    def handle_response(resp):
+        u = resp.url
+        if ".m3u8" in u or ".flv" in u:
+            clean_u = normalize_url(u)
+            if clean_u and clean_u not in captured_media:
+                captured_media.append(clean_u)
+
+    page.on("response", handle_response)
 
     try:
         page.goto(match_url, wait_until="domcontentloaded", timeout=25000)
         try:
-            page.wait_for_selector(".commentator-card", timeout=8000)
+            page.wait_for_selector(".commentator-card", timeout=7000)
         except Exception:
             pass
-        page.wait_for_timeout(1500)
+        page.wait_for_timeout(1200)
 
         cards = page.locator(".commentator-card")
         count = cards.count()
@@ -344,47 +392,58 @@ def collect_match_streams_playwright(page, match_url):
 
             for stype in ALLOWED_PROTOCOLS:
                 if proto_map.get(stype):
-                    add_item(caster, stype, proto_map[stype])
+                    add_stream(caster or f"BLV {i + 1}", stype, proto_map[stype])
+
+        # Quét thêm iframe / HTML trang nếu chưa lấy được luồng nào
+        if not items:
+            page_html = page.content()
+            for m_q in re.finditer(r"(?:[?&]|%3F|%26)(hls|flv)=([^&\"'<>\\]+)", page_html, re.I):
+                add_stream("BLV", m_q.group(1).lower(), urllib.parse.unquote(m_q.group(2)))
+
+            for media_u in captured_media:
+                stype = "hls" if ".m3u8" in media_u.lower() else "flv"
+                add_stream("BLV", stype, media_u)
 
     except Exception as e:
-        print(f"Lỗi mở trận {match_url}: {e}")
+        print(f"Lỗi mở trận {match_url} ({match_id}): {e}")
+    finally:
+        page.remove_listener("response", handle_response)
 
-    # Chỉ giữ các luồng có BLV tiếng Việt nếu có ít nhất 1 luồng tiếng Việt
-    vi_items = [x for x in raw_items if x["is_vi"]]
-    return vi_items if vi_items else []
+    # Ưu tiên BLV tiếng Việt (score=2) lên trước, vẫn giữ các luồng hợp lệ khác
+    items.sort(key=lambda x: (-x["score"], x["caster"].lower(), 0 if x["stype"] == "hls" else 1))
+    has_vi = any(x["score"] == 2 for x in items)
+    if has_vi:
+        # Giữ BLV tiếng Việt và các luồng bổ sung không phải tên tiếng Anh thuần túy
+        filtered = [x for x in items if x["score"] >= 1]
+        return filtered if filtered else items
+    return items
 
 
 def generate_m3u():
-    raw_content = fetch_text(UPDATE_CONTENT_API)
-    if not raw_content:
-        print("Không lấy được dữ liệu từ update-content.")
+    blobs = extract_html_blobs()
+    if not blobs:
+        print("Không lấy được dữ liệu danh sách trận.")
         return
 
-    try:
-        payload = json.loads(raw_content)
-        live_html = payload.get("live_content", "") if isinstance(payload, dict) else raw_content
-    except Exception:
-        live_html = raw_content
-
     status_map = fetch_live_status_map()
-    matches = parse_matches_from_html(live_html, status_map)
+    all_matches = []
+    for blob in blobs:
+        all_matches.extend(parse_matches_from_html(blob, status_map))
 
     seen_match_ids = set()
     unique_matches = []
-    for m in matches:
+    for m in all_matches:
         if m["match_id"] not in seen_match_ids:
             seen_match_ids.add(m["match_id"])
             unique_matches.append(m)
 
-    # Ưu tiên tối đa các trận Hot / Live trước để không bị trễ thời gian trên CI
-    hot_or_live = [m for m in unique_matches if m["is_hot"] or m["is_live"]]
-    other_matches = [m for m in unique_matches if not (m["is_hot"] or m["is_live"])]
-    ordered_matches = hot_or_live + other_matches
+    # Ưu tiên trận Hot và đang Live trước, sau đó sắp theo thời gian
+    unique_matches.sort(key=lambda x: (0 if (x["is_hot"] or x["is_live"]) else 1, x["dt_sort"]))
 
     m3u_lines = ["#EXTM3U", ""]
     total_channels = 0
     matches_with_streams = 0
-    seen_global_streams = set()
+    seen_global_lines = set()
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
@@ -394,8 +453,8 @@ def generate_m3u():
         )
         page = context.new_page()
 
-        for m in ordered_matches:
-            streams = collect_match_streams_playwright(page, m["match_url"])
+        for m in unique_matches:
+            streams = collect_match_streams_playwright(page, m)
             if not streams:
                 continue
 
@@ -404,12 +463,13 @@ def generate_m3u():
             hot_prefix = "🔥 " if m["is_hot"] else ""
 
             for item in streams:
-                global_key = f"{item['sid']}:{item['stype']}" if item["sid"] else item["surl"]
-                if global_key in seen_global_streams:
+                global_key = f"{m['match_id']}|{item['caster'].lower()}|{item['surl']}|{item['stype']}"
+                if global_key in seen_global_lines:
                     continue
-                seen_global_streams.add(global_key)
+                seen_global_lines.add(global_key)
 
-                title = f'{hot_prefix}{m["status_icon"]} {m["time"]} {m["home"]} vs {m["away"]} [{item["caster"]}]'
+                proto_tag = f" ({item['stype'].upper()})"
+                title = f'{hot_prefix}{m["status_icon"]} {m["time"]} {m["home"]} vs {m["away"]} [{item["caster"]}]{proto_tag}'
                 extinf = f'#EXTINF:-1 tvg-logo="{m["logo"]}" group-title="{group_name}",{title}'
                 m3u_lines.append(extinf)
                 m3u_lines.append(f"#EXTVLCOPT:http-referrer={REFERER_URL}")
@@ -427,7 +487,7 @@ def generate_m3u():
     with open(OUTPUT_M3U, "w", encoding="utf-8") as f:
         f.write("\n".join(m3u_lines).strip() + "\n")
 
-    print(f"Đã cập nhật thành công {matches_with_streams}/{len(ordered_matches)} trận ({total_channels} luồng) vào {OUTPUT_M3U}!")
+    print(f"Đã cập nhật thành công {matches_with_streams}/{len(unique_matches)} trận ({total_channels} luồng) vào {OUTPUT_M3U}!")
 
 
 if __name__ == "__main__":
