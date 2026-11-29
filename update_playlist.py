@@ -6,17 +6,20 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from playwright.sync_api import sync_playwright
 
-UPDATE_CONTENT_API = "https://gavang1.org/wp-json/ba/v1/update-content"
+FB_CONTENT_API = "https://gavang1.org/wp-json/ba/v1/update-content"
+BB_CONTENT_API = "https://gavang1.org/app/uploads/match-content/update-bb-content.json"
 HOME_URL = "https://gavang1.org/"
 LIVE_DATA_API = "https://seo.alpro-api-service.com/v1/live-data"
+BB_LIVE_DATA_API = "https://seo.alpro-api-service.com/v1/bb-live-data"
 
 OUTPUT_M3U = "playlist.m3u"
-GROUP_TITLE = "Gà Vàng 24H"
+GROUP_FOOTBALL = "Gà Vàng 24H - Bóng Đá"
+GROUP_BASKETBALL = "Gà Vàng 24H - Bóng Rổ"
 REFERER_URL = "https://gavang1.org/"
 ORIGIN_URL = "https://gavang1.org"
 VN_TZ = timezone(timedelta(hours=7))
 
-# Nếu dùng timestamp từ data-match-time bị lệch so với giờ thực tế trên web, chỉnh OFFSET_HOURS
+# Nếu timestamp từ data-match-time bị lệch so với giờ thực tế trên web, chỉnh OFFSET_HOURS
 TIMESTAMP_OFFSET_HOURS = 4
 
 ALLOWED_PROTOCOLS = ("hls", "flv")
@@ -29,6 +32,12 @@ VI_CASTER_HINTS = (
     "tùng", "long", "phúc", "giàng a dân", "cá", "gà"
 )
 STRICT_NON_VI = {"en", "eng", "english", "clean", "raw", "no caster", "n/a", "off-air", "offline"}
+
+BASKETBALL_LIVE_STATUSES = {
+    "Q1", "Q2", "Q2 ENDED", "Q3", "Q4", "OT", "OVER TIME", "LIVE", "IN_PLAY", "PLAYING", "HT"
+}
+FOOTBALL_LIVE_STATUSES = {"1H", "2H", "HT", "ET", "PEN", "LIVE", "IN_PLAY", "PLAYING", "PS"}
+END_STATUSES = {"FT", "FINISHED", "ENDED", "CANC", "CANCELLED", "POST", "ABD"}
 
 
 def fetch_text(url):
@@ -125,50 +134,79 @@ def caster_priority_score(name):
     return 1
 
 
-def fetch_live_status_map():
-    status_map = {}
-    raw = fetch_text(LIVE_DATA_API)
+def fetch_status_maps():
+    """Trả về (football_status_map, basketball_status_map, basketball_ids_set)."""
+    fb_map = {}
+    bb_map = {}
+    bb_ids = set()
+
+    raw_fb = fetch_text(LIVE_DATA_API)
+    if raw_fb:
+        try:
+            data_fb = json.loads(raw_fb)
+            rows_fb = data_fb.get("live_data") if isinstance(data_fb, dict) else []
+            if isinstance(rows_fb, list):
+                for row in rows_fb:
+                    if isinstance(row, dict):
+                        mid = str(row.get("match_id") or "").strip()
+                        if mid:
+                            fb_map[mid] = str(row.get("status_name") or row.get("status") or "").strip().upper()
+        except Exception:
+            pass
+
+    raw_bb = fetch_text(BB_LIVE_DATA_API)
+    if raw_bb:
+        try:
+            data_bb = json.loads(raw_bb)
+            rows_bb = data_bb.get("bb_live_data") if isinstance(data_bb, dict) else []
+            if isinstance(rows_bb, list):
+                for row in rows_bb:
+                    if isinstance(row, dict):
+                        mid = str(row.get("match_id") or "").strip()
+                        if mid:
+                            bb_ids.add(mid)
+                            bb_map[mid] = str(row.get("status_name") or row.get("status") or "").strip().upper()
+        except Exception:
+            pass
+
+    return fb_map, bb_map, bb_ids
+
+
+def extract_live_content_from_api(api_url):
+    raw = fetch_text(api_url)
     if not raw:
-        return status_map
+        return ""
     try:
-        data = json.loads(raw)
+        payload = json.loads(raw)
+        if isinstance(payload, dict):
+            lc = payload.get("live_content")
+            if isinstance(lc, str) and "match-card" in lc:
+                return lc
     except Exception:
-        return status_map
-    rows = data.get("live_data") if isinstance(data, dict) else []
-    if not isinstance(rows, list):
-        return status_map
-    for row in rows:
-        if not isinstance(row, dict):
-            continue
-        mid = str(row.get("match_id") or "").strip()
-        if mid:
-            status_map[mid] = str(row.get("status_name") or row.get("status") or "").strip().upper()
-    return status_map
+        pass
+    return raw if "match-card" in raw else ""
 
 
 def extract_html_blobs():
+    """Trả về danh sách (html_blob, forced_sport) cho bóng đá và bóng rổ."""
     blobs = []
-    raw_content = fetch_text(UPDATE_CONTENT_API)
-    if raw_content:
-        try:
-            payload = json.loads(raw_content)
-            if isinstance(payload, dict):
-                live_c = payload.get("live_content")
-                if isinstance(live_c, str) and "match-card" in live_c:
-                    blobs.append(live_c)
-            else:
-                blobs.append(raw_content)
-        except Exception:
-            blobs.append(raw_content)
+
+    fb_html = extract_live_content_from_api(FB_CONTENT_API)
+    if fb_html:
+        blobs.append((fb_html, "football"))
+
+    bb_html = extract_live_content_from_api(BB_CONTENT_API)
+    if bb_html:
+        blobs.append((bb_html, "basketball"))
 
     home_html = fetch_text(HOME_URL)
     if home_html and "match-card" in home_html:
-        blobs.append(home_html)
+        blobs.append((home_html, None))
 
     return blobs
 
 
-def parse_matches_from_html(html_content, status_map):
+def parse_matches_from_html(html_content, fb_map, bb_map, bb_ids, forced_sport=None):
     matches = []
     if not html_content:
         return matches
@@ -188,15 +226,36 @@ def parse_matches_from_html(html_content, status_map):
             continue
         match_id = m_id.group(1).strip()
 
-        status = status_map.get(match_id, "")
-        if status in {"FT", "FINISHED", "ENDED", "CANC", "CANCELLED", "POST"}:
-            continue
-
-        # Bỏ qua card bóng rổ tạm thời khi chưa làm tab bóng rổ
         m_sport = re.search(r'data-sport=["\']([^"\']+)["\']', block, re.I)
         sport_raw = (m_sport.group(1) if m_sport else "").lower()
-        if "basket" in sport_raw or sport_raw == "bb":
-            continue
+
+        if forced_sport == "basketball":
+            is_basketball = True
+        elif forced_sport == "football":
+            is_basketball = "basket" in sport_raw or sport_raw == "bb"
+        else:
+            is_basketball = (
+                match_id in bb_ids
+                or "basket" in sport_raw
+                or sport_raw == "bb"
+            )
+
+        if is_basketball:
+            status = bb_map.get(match_id, "")
+            if status in END_STATUSES or re.search(r"\bbals-finished-match\b", block):
+                continue
+            is_live = (
+                status in BASKETBALL_LIVE_STATUSES
+                or bool(re.search(r"\bbals-live-match\b|\bQ[1-4]\b|\bOT\b|bg-gradient-red|\bLIVE\b", block, re.I))
+            )
+        else:
+            status = fb_map.get(match_id, "")
+            if status in END_STATUSES or re.search(r"\bbals-finished-match\b", block):
+                continue
+            is_live = (
+                status in FOOTBALL_LIVE_STATUSES
+                or bool(re.search(r"\bbals-live-match\b|bg-gradient-red|\bLIVE\b|phút|\d+'", block, re.I))
+            )
 
         m_accent = re.search(r'data-accent=["\']([^"\']+)["\']', block, re.I)
         accent_val = (m_accent.group(1) if m_accent else "").lower()
@@ -251,9 +310,6 @@ def parse_matches_from_html(html_content, status_map):
                 logo = candidate
                 break
 
-        is_live = status in {"1H", "2H", "HT", "ET", "PEN", "LIVE", "IN_PLAY", "PLAYING", "PS"} or bool(
-            re.search(r"bg-gradient-red|LIVE|phút|\d+'", block, re.I)
-        )
         status_icon = "🟢" if is_live else "🔴"
 
         if not is_in_target_window_vn(dt_vn, is_live):
@@ -270,6 +326,7 @@ def parse_matches_from_html(html_content, status_map):
             "status_icon": status_icon,
             "is_live": is_live,
             "is_hot": is_hot,
+            "is_basketball": is_basketball,
         })
 
     return matches
@@ -406,10 +463,10 @@ def generate_m3u():
         print("Không lấy được dữ liệu danh sách trận.")
         return
 
-    status_map = fetch_live_status_map()
+    fb_map, bb_map, bb_ids = fetch_status_maps()
     all_matches = []
-    for blob in blobs:
-        all_matches.extend(parse_matches_from_html(blob, status_map))
+    for html_blob, forced_sport in blobs:
+        all_matches.extend(parse_matches_from_html(html_blob, fb_map, bb_map, bb_ids, forced_sport=forced_sport))
 
     seen_match_ids = set()
     unique_matches = []
@@ -439,6 +496,7 @@ def generate_m3u():
                 continue
 
             added_for_match = 0
+            group_name = GROUP_BASKETBALL if m["is_basketball"] else GROUP_FOOTBALL
             hot_prefix = "🔥 " if m["is_hot"] else ""
 
             for item in streams:
@@ -449,7 +507,7 @@ def generate_m3u():
 
                 proto_tag = f" ({item['stype'].upper()})"
                 title = f'{hot_prefix}{m["status_icon"]} {m["time"]} {m["home"]} vs {m["away"]} [{item["caster"]}]{proto_tag}'
-                extinf = f'#EXTINF:-1 tvg-logo="{m["logo"]}" group-title="{GROUP_TITLE}",{title}'
+                extinf = f'#EXTINF:-1 tvg-logo="{m["logo"]}" group-title="{group_name}",{title}'
                 m3u_lines.append(extinf)
                 m3u_lines.append(f"#EXTVLCOPT:http-referrer={REFERER_URL}")
                 m3u_lines.append(f"#EXTVLCOPT:http-origin={ORIGIN_URL}")
@@ -471,4 +529,4 @@ def generate_m3u():
 
 if __name__ == "__main__":
     generate_m3u()
-        
+            
