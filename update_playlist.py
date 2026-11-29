@@ -16,7 +16,7 @@ REFERER_URL = "https://gavang1.org/"
 ORIGIN_URL = "https://gavang1.org"
 VN_TZ = timezone(timedelta(hours=7))
 
-# Nếu dùng timestamp từ data-match-time bị lệch so với giờ thực tế trên web, chỉnh OFFSET_HOURS (ví dụ +4 nếu bị lùi 4h)
+# Nếu dùng timestamp từ data-match-time bị lệch so với giờ thực tế trên web, chỉnh OFFSET_HOURS
 TIMESTAMP_OFFSET_HOURS = 4
 
 ALLOWED_PROTOCOLS = ("hls", "flv")
@@ -464,5 +464,11 @@ def generate_m3u():
         browser.close()
 
     with open(OUTPUT_M3U, "w", encoding="utf-8") as f:
-        f.write("\n".join(m3u_
-                          
+        f.write("\n".join(m3u_lines).strip() + "\n")
+
+    print(f"Đã cập nhật thành công {matches_with_streams}/{len(unique_matches)} trận ({total_channels} luồng) vào {OUTPUT_M3U}!")
+
+
+if __name__ == "__main__":
+    generate_m3u()
+        
