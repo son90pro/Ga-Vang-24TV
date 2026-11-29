@@ -29,10 +29,9 @@ def fetch_text(url):
                 "Origin": ORIGIN_URL,
             },
         )
-        with urllib.request.urlopen(req, timeout=20) as resp:
+        with urllib.request.urlopen(req, timeout=15) as resp:
             return resp.read().decode("utf-8", errors="replace")
-    except Exception as e:
-        print(f"Lỗi tải {url}: {e}")
+    except Exception:
         return ""
 
 
@@ -107,18 +106,32 @@ def fetch_live_status_map():
     return status_map
 
 
-def parse_commentator_cards(match_html):
-    """
-    Trích xuất danh sách (caster, stype, stream_url) từ các thẻ .commentator-card
-    chứa dữ liệu BLV và data-embed thật.
-    """
+def extract_streams_from_embed_str(embed_str):
+    found = []
+    if not embed_str:
+        return found
+    unescaped = html.unescape(embed_str).replace("\\/", "/")
+    parsed = urllib.parse.urlparse(unescaped)
+    qs = urllib.parse.parse_qs(parsed.query)
+    if qs.get("hls"):
+        u = normalize_url(qs["hls"][0])
+        if u:
+            found.append(("hls", u))
+    if qs.get("flv"):
+        u = normalize_url(qs["flv"][0])
+        if u:
+            found.append(("flv", u))
+    return found
+
+
+def parse_streams_from_page_html(page_html, link_index=1):
     results = []
-    if not match_html:
+    if not page_html:
         return results
 
     cards = re.findall(
         r'<div\b[^>]*class=["\'][^"\']*commentator-card[^"\']*["\'][^>]*>.*?</div>',
-        match_html,
+        page_html,
         re.S | re.I,
     )
     for card in cards:
@@ -133,38 +146,66 @@ def parse_commentator_cards(match_html):
             )
             caster = clean_text(m_span.group(1)) if m_span else ""
 
-        # Bỏ qua thẻ template chưa render hoặc tên rỗng
         if not caster or "_BA_" in caster or "{{" in caster:
-            continue
+            caster = f"Link {link_index}"
 
         m_embed = re.search(r'data-embed=["\']([^"\']+)["\']', card, re.I)
-        hls_url = ""
-        flv_url = ""
-
         if m_embed:
-            embed_raw = html.unescape(m_embed.group(1)).replace("\\/", "/")
-            parsed = urllib.parse.urlparse(embed_raw)
-            qs = urllib.parse.parse_qs(parsed.query)
-            if qs.get("hls"):
-                hls_url = normalize_url(qs["hls"][0])
-            if qs.get("flv"):
-                flv_url = normalize_url(qs["flv"][0])
+            for stype, surl in extract_streams_from_embed_str(m_embed.group(1)):
+                results.append((caster, stype, surl))
 
-        if not hls_url and not flv_url:
-            m_topic = re.search(r'data-topic-id=["\']([^"\']+)["\']', card, re.I)
-            stream_id = ""
-            if m_topic and "_" in m_topic.group(1):
-                stream_id = m_topic.group(1).split("_", 1)[1].strip()
-            if stream_id:
-                hls_url = f"https://playback.livetl005.com/live/{stream_id}.m3u8"
-                flv_url = f"https://playback.livetl005.com/live/{stream_id}.flv"
+    if results:
+        return results
 
-        if hls_url:
-            results.append((caster, "hls", hls_url))
-        if flv_url:
-            results.append((caster, "flv", flv_url))
+    # Dự phòng: tìm trực tiếp hls=/flv= hoặc link .m3u8/.flv trong HTML trang /link/
+    for m_q in re.finditer(r"(?:[?&]|%3F|%26)(hls|flv)=([^&\"'<>\\]+)", page_html, re.I):
+        stype = m_q.group(1).lower()
+        surl = normalize_url(urllib.parse.unquote(m_q.group(2)))
+        if surl:
+            results.append((f"Link {link_index}", stype, surl))
+
+    if results:
+        return results
+
+    for m_m3u8 in re.finditer(r'https?://[^\s"\'<>\\]+\.m3u8(?:\?[^\s"\'<>\\]*)?', page_html, re.I):
+        results.append((f"Link {link_index}", "hls", normalize_url(m_m3u8.group(0))))
+    for m_flv in re.finditer(r'https?://[^\s"\'<>\\]+\.flv(?:\?[^\s"\'<>\\]*)?', page_html, re.I):
+        results.append((f"Link {link_index}", "flv", normalize_url(m_flv.group(0))))
 
     return results
+
+
+def collect_match_streams(match_url):
+    streams = []
+    if not match_url:
+        return streams
+
+    base_url = match_url.rstrip("/")
+    match_html = fetch_text(base_url + "/")
+
+    # Lấy các link .../link/2/, .../link/3/... từ trang trận
+    link_urls = []
+    for m_lnk in re.findall(r'href=["\']([^"\']+/link/\d+/?)["\']', match_html or "", re.I):
+        full_u = normalize_url(m_lnk)
+        if full_u and full_u not in link_urls:
+            link_urls.append(full_u)
+
+    if not link_urls and base_url:
+        for i in range(1, 7):
+            link_urls.append(f"{base_url}/link/{i}/")
+
+    seen_pairs = set()
+    for idx, lurl in enumerate(link_urls, start=1):
+        lhtml = fetch_text(lurl)
+        if not lhtml:
+            continue
+        for caster, stype, surl in parse_streams_from_page_html(lhtml, link_index=idx):
+            key = (caster, stype, surl)
+            if key not in seen_pairs:
+                seen_pairs.add(key)
+                streams.append((caster, stype, surl))
+
+    return streams
 
 
 def parse_matches_from_html(html_content, status_map):
@@ -277,6 +318,7 @@ def generate_m3u():
 
     m3u_lines = ["#EXTM3U", ""]
     total_channels = 0
+    matches_with_streams = 0
 
     for m in unique_matches:
         mid = m["match_id"]
@@ -284,13 +326,11 @@ def generate_m3u():
         detail_ts = details.get("match_time") or details.get("kick_off_timestamp") or m["ts_val"]
         time_str = format_vn_time(detail_ts, m["time_box_text"])
 
-        match_html = fetch_text(m["match_url"]) if m["match_url"] else ""
-        streams = parse_commentator_cards(match_html)
-
-        # Chỉ xuất luồng nếu tìm thấy luồng thật từ .commentator-card
+        streams = collect_match_streams(m["match_url"])
         if not streams:
             continue
 
+        matches_with_streams += 1
         for caster, stype, surl in streams:
             title = f'{m["status_icon"]} {time_str} {m["home"]} vs {m["away"]} [{caster}] ({stype})'
             extinf = f'#EXTINF:-1 tvg-logo="{m["logo"]}" group-title="{GROUP_TITLE}",{title}'
@@ -304,7 +344,7 @@ def generate_m3u():
     with open(OUTPUT_M3U, "w", encoding="utf-8") as f:
         f.write("\n".join(m3u_lines).strip() + "\n")
 
-    print(f"Đã cập nhật thành công {len(unique_matches)} trận ({total_channels} luồng) vào {OUTPUT_M3U}!")
+    print(f"Đã cập nhật thành công {matches_with_streams}/{len(unique_matches)} trận ({total_channels} luồng) vào {OUTPUT_M3U}!")
 
 
 if __name__ == "__main__":
