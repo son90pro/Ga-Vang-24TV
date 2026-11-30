@@ -1,1 +1,421 @@
 #EXTM3U
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/8c88df221129169246c5b8a82955fa34.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 05:00 30/11 Utah Jazz vs Phoenix Suns [WEM BY] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/6ad310e0f72fb30b98548582.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/8c88df221129169246c5b8a82955fa34.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 05:00 30/11 Utah Jazz vs Phoenix Suns [WEM BY] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/6ad310e0f72fb30b98548582.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/8c88df221129169246c5b8a82955fa34.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 05:00 30/11 Utah Jazz vs Phoenix Suns [WEM BY 2] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/6ad310e0f72fb30b98548582.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/8c88df221129169246c5b8a82955fa34.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 05:00 30/11 Utah Jazz vs Phoenix Suns [WEM BY 2] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/6ad310e0f72fb30b98548582.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/079e86cebd6511ce807cc6073a3e26ee.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 05:30 30/11 Atlético Mineiro - MG vs Vasco da Gama [gohannguyen] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/6aef22d1f72fb30b985aafbe.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/079e86cebd6511ce807cc6073a3e26ee.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 05:30 30/11 Atlético Mineiro - MG vs Vasco da Gama [gohannguyen] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/6aef22d1f72fb30b985aafbe.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/079e86cebd6511ce807cc6073a3e26ee.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 05:30 30/11 Atlético Mineiro - MG vs Vasco da Gama [gohannguyen 2] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/6aef22d1f72fb30b985aafbe.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/079e86cebd6511ce807cc6073a3e26ee.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 05:30 30/11 Atlético Mineiro - MG vs Vasco da Gama [gohannguyen 2] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/6aef22d1f72fb30b985aafbe.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/49f8b0ef2ed529b44dba6ebb99a0d5ff.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 06:00 30/11 New York Knicks vs Atlanta Hawks [Titan] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/69d37c3a4da3e15776b6db56.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/49f8b0ef2ed529b44dba6ebb99a0d5ff.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 06:00 30/11 New York Knicks vs Atlanta Hawks [Titan] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/69d37c3a4da3e15776b6db56.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/49f8b0ef2ed529b44dba6ebb99a0d5ff.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 06:00 30/11 New York Knicks vs Atlanta Hawks [Titan 2] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/69d37c3a4da3e15776b6db56.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/49f8b0ef2ed529b44dba6ebb99a0d5ff.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 06:00 30/11 New York Knicks vs Atlanta Hawks [Titan 2] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/69d37c3a4da3e15776b6db56.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/872867a492989e6a9a0785cfd0a40680.png" group-title="Gà Vàng 24H - Bóng Đá",🔥 🟢 08:00 30/11 Chivas Guadalajara vs Pachuca [cố tư nghiêm] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/69a1aaa7230584579e2d5ce1.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/872867a492989e6a9a0785cfd0a40680.png" group-title="Gà Vàng 24H - Bóng Đá",🔥 🟢 08:00 30/11 Chivas Guadalajara vs Pachuca [cố tư nghiêm] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/69a1aaa7230584579e2d5ce1.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/872867a492989e6a9a0785cfd0a40680.png" group-title="Gà Vàng 24H - Bóng Đá",🔥 🟢 08:00 30/11 Chivas Guadalajara vs Pachuca [cố tư nghiêm 2] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/69a1aaa7230584579e2d5ce1.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/872867a492989e6a9a0785cfd0a40680.png" group-title="Gà Vàng 24H - Bóng Đá",🔥 🟢 08:00 30/11 Chivas Guadalajara vs Pachuca [cố tư nghiêm 2] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/69a1aaa7230584579e2d5ce1.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/df3f6f8bb17fd1c618f60f0b14637140.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 08:30 30/11 Golden State Warriors vs Los Angeles Clippers [WEM BY] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/6ad310e0f72fb30b98548582.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/df3f6f8bb17fd1c618f60f0b14637140.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 08:30 30/11 Golden State Warriors vs Los Angeles Clippers [WEM BY] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/6ad310e0f72fb30b98548582.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/df3f6f8bb17fd1c618f60f0b14637140.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 08:30 30/11 Golden State Warriors vs Los Angeles Clippers [WEM BY 2] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/6ad310e0f72fb30b98548582.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/df3f6f8bb17fd1c618f60f0b14637140.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 08:30 30/11 Golden State Warriors vs Los Angeles Clippers [WEM BY 2] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/6ad310e0f72fb30b98548582.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/1fc010aba7ac510b5364e5f76ca4f060.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 09:00 30/11 Sacramento Kings vs Minnesota Timberwolves [Titan] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/69d37c3a4da3e15776b6db56.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/1fc010aba7ac510b5364e5f76ca4f060.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 09:00 30/11 Sacramento Kings vs Minnesota Timberwolves [Titan] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/69d37c3a4da3e15776b6db56.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/1fc010aba7ac510b5364e5f76ca4f060.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 09:00 30/11 Sacramento Kings vs Minnesota Timberwolves [Titan 2] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/69d37c3a4da3e15776b6db56.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/1fc010aba7ac510b5364e5f76ca4f060.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 09:00 30/11 Sacramento Kings vs Minnesota Timberwolves [Titan 2] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/69d37c3a4da3e15776b6db56.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/2addd50487c8f61276d5fff8714f6a5c.png" group-title="Gà Vàng 24H - Bóng Đá",🔥 🟢 10:00 30/11 Cruz Azul vs Club Leon [KAYTI] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/69b8e6f43bcf2231c35d5144.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/2addd50487c8f61276d5fff8714f6a5c.png" group-title="Gà Vàng 24H - Bóng Đá",🔥 🟢 10:00 30/11 Cruz Azul vs Club Leon [KAYTI] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/69b8e6f43bcf2231c35d5144.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/2addd50487c8f61276d5fff8714f6a5c.png" group-title="Gà Vàng 24H - Bóng Đá",🔥 🟢 10:00 30/11 Cruz Azul vs Club Leon [KAYTI 2] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/69b8e6f43bcf2231c35d5144.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/2addd50487c8f61276d5fff8714f6a5c.png" group-title="Gà Vàng 24H - Bóng Đá",🔥 🟢 10:00 30/11 Cruz Azul vs Club Leon [KAYTI 2] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/69b8e6f43bcf2231c35d5144.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/620580ad384044d097de6cc7c3a3cc45.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 16:00 30/11 Thitsar Arman FC vs Yadanarbon [Lucie23] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/6ae3500b1ba0f2f86b29d7a5.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/620580ad384044d097de6cc7c3a3cc45.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 16:00 30/11 Thitsar Arman FC vs Yadanarbon [Lucie23] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/6ae3500b1ba0f2f86b29d7a5.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/620580ad384044d097de6cc7c3a3cc45.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 16:00 30/11 Thitsar Arman FC vs Yadanarbon [Lucie23 2] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/6ae3500b1ba0f2f86b29d7a5.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/620580ad384044d097de6cc7c3a3cc45.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 16:00 30/11 Thitsar Arman FC vs Yadanarbon [Lucie23 2] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/6ae3500b1ba0f2f86b29d7a5.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/372ebf16ae571d85ee98090b0ee60e41.png" group-title="Gà Vàng 24H - Bóng Rổ",🟢 17:00 30/11 Woori Bank Wibee vs Sinhan Bank S-Birds [WEM BY] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/6ad310e0f72fb30b98548582.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/372ebf16ae571d85ee98090b0ee60e41.png" group-title="Gà Vàng 24H - Bóng Rổ",🟢 17:00 30/11 Woori Bank Wibee vs Sinhan Bank S-Birds [WEM BY] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/6ad310e0f72fb30b98548582.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/372ebf16ae571d85ee98090b0ee60e41.png" group-title="Gà Vàng 24H - Bóng Rổ",🟢 17:00 30/11 Woori Bank Wibee vs Sinhan Bank S-Birds [WEM BY 2] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/6ad310e0f72fb30b98548582.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/372ebf16ae571d85ee98090b0ee60e41.png" group-title="Gà Vàng 24H - Bóng Rổ",🟢 17:00 30/11 Woori Bank Wibee vs Sinhan Bank S-Birds [WEM BY 2] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/6ad310e0f72fb30b98548582.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/c8fe98b168638e96e5567931d3ed64d5.png" group-title="Gà Vàng 24H - Bóng Rổ",🟢 17:30 30/11 Quezon Huskers vs Abra Weavers [Titan] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/69d37c3a4da3e15776b6db56.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/c8fe98b168638e96e5567931d3ed64d5.png" group-title="Gà Vàng 24H - Bóng Rổ",🟢 17:30 30/11 Quezon Huskers vs Abra Weavers [Titan] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/69d37c3a4da3e15776b6db56.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/c8fe98b168638e96e5567931d3ed64d5.png" group-title="Gà Vàng 24H - Bóng Rổ",🟢 17:30 30/11 Quezon Huskers vs Abra Weavers [Titan 2] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/69d37c3a4da3e15776b6db56.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/c8fe98b168638e96e5567931d3ed64d5.png" group-title="Gà Vàng 24H - Bóng Rổ",🟢 17:30 30/11 Quezon Huskers vs Abra Weavers [Titan 2] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/69d37c3a4da3e15776b6db56.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/5eab2b12a063dde5bc6e048524c39909.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 18:00 30/11 Kudrivka vs Metalist 1925 Kharkiv [namiiu] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/6afd3d6e53914a788517a0db.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/5eab2b12a063dde5bc6e048524c39909.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 18:00 30/11 Kudrivka vs Metalist 1925 Kharkiv [namiiu] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/6afd3d6e53914a788517a0db.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/5eab2b12a063dde5bc6e048524c39909.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 18:00 30/11 Kudrivka vs Metalist 1925 Kharkiv [namiiu 2] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/6afd3d6e53914a788517a0db.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/5eab2b12a063dde5bc6e048524c39909.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 18:00 30/11 Kudrivka vs Metalist 1925 Kharkiv [namiiu 2] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/6afd3d6e53914a788517a0db.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/03491477df0be4052e5d93e4b0295a0a.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 18:00 30/11 Sadarakpat vs Ararat-Armenia FC [Lá Chanh] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/6acdcf4a1ba0f2f86b254fe9.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/03491477df0be4052e5d93e4b0295a0a.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 18:00 30/11 Sadarakpat vs Ararat-Armenia FC [Lá Chanh] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/6acdcf4a1ba0f2f86b254fe9.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/03491477df0be4052e5d93e4b0295a0a.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 18:00 30/11 Sadarakpat vs Ararat-Armenia FC [Lá Chanh 2] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/6acdcf4a1ba0f2f86b254fe9.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/03491477df0be4052e5d93e4b0295a0a.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 18:00 30/11 Sadarakpat vs Ararat-Armenia FC [Lá Chanh 2] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/6acdcf4a1ba0f2f86b254fe9.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/b019c0b2f14edb23e5c9a10a37a2e548.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 21:00 30/11 Northeast United FC vs Punjab FC [Lucie23] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/6ae3500b1ba0f2f86b29d7a5.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/b019c0b2f14edb23e5c9a10a37a2e548.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 21:00 30/11 Northeast United FC vs Punjab FC [Lucie23] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/6ae3500b1ba0f2f86b29d7a5.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/b019c0b2f14edb23e5c9a10a37a2e548.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 21:00 30/11 Northeast United FC vs Punjab FC [Lucie23 2] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/6ae3500b1ba0f2f86b29d7a5.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/b019c0b2f14edb23e5c9a10a37a2e548.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 21:00 30/11 Northeast United FC vs Punjab FC [Lucie23 2] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/6ae3500b1ba0f2f86b29d7a5.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/cd338eefa3f2d8f275a952bd55d06b6b.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 22:30 30/11 Arsenal Tula vs FC Sochi [cố tư nghiêm] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/69a1aaa7230584579e2d5ce1.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/cd338eefa3f2d8f275a952bd55d06b6b.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 22:30 30/11 Arsenal Tula vs FC Sochi [cố tư nghiêm] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/69a1aaa7230584579e2d5ce1.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/cd338eefa3f2d8f275a952bd55d06b6b.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 22:30 30/11 Arsenal Tula vs FC Sochi [cố tư nghiêm 2] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/69a1aaa7230584579e2d5ce1.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/cd338eefa3f2d8f275a952bd55d06b6b.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 22:30 30/11 Arsenal Tula vs FC Sochi [cố tư nghiêm 2] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/69a1aaa7230584579e2d5ce1.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/f4cbf56fa033e3995f35a10e4738b127.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 22:30 30/11 Benfica U23 vs Famalicao U23 [GIàng A Dân] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/6a5b13ceb36a14387baeddaa.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/f4cbf56fa033e3995f35a10e4738b127.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 22:30 30/11 Benfica U23 vs Famalicao U23 [GIàng A Dân] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/6a5b13ceb36a14387baeddaa.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/f4cbf56fa033e3995f35a10e4738b127.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 22:30 30/11 Benfica U23 vs Famalicao U23 [GIàng A Dân 2] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/6a5b13ceb36a14387baeddaa.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/f4cbf56fa033e3995f35a10e4738b127.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 22:30 30/11 Benfica U23 vs Famalicao U23 [GIàng A Dân 2] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/6a5b13ceb36a14387baeddaa.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/141bcf6ab6d0bc7b8c67dc5eeb9f347d.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 23:00 30/11 FC Shakhtar Donetsk vs FC Bukovyna Chernivtsi [MáN NúI] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/69cf6331585c5992182f4160.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/141bcf6ab6d0bc7b8c67dc5eeb9f347d.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 23:00 30/11 FC Shakhtar Donetsk vs FC Bukovyna Chernivtsi [MáN NúI] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/69cf6331585c5992182f4160.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/141bcf6ab6d0bc7b8c67dc5eeb9f347d.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 23:00 30/11 FC Shakhtar Donetsk vs FC Bukovyna Chernivtsi [MáN NúI 2] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/69cf6331585c5992182f4160.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/141bcf6ab6d0bc7b8c67dc5eeb9f347d.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 23:00 30/11 FC Shakhtar Donetsk vs FC Bukovyna Chernivtsi [MáN NúI 2] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/69cf6331585c5992182f4160.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/f05792a374a09fe90bc276305f1dc1e1.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 23:00 30/11 Goztepe vs Trabzonspor [SAITAMA] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/69f42e961f739deff81510c0.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/f05792a374a09fe90bc276305f1dc1e1.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 23:00 30/11 Goztepe vs Trabzonspor [SAITAMA] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/69f42e961f739deff81510c0.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/f05792a374a09fe90bc276305f1dc1e1.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 23:00 30/11 Goztepe vs Trabzonspor [SAITAMA 2] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/69f42e961f739deff81510c0.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/f05792a374a09fe90bc276305f1dc1e1.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 23:00 30/11 Goztepe vs Trabzonspor [SAITAMA 2] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/69f42e961f739deff81510c0.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/30c9a3c424abbef33fd4f1d00eb09b0c.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 23:30 30/11 Fakel vs Spartak Moscow [A Long] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/69ef10b47146e04fbe6d4363.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/30c9a3c424abbef33fd4f1d00eb09b0c.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 23:30 30/11 Fakel vs Spartak Moscow [A Long] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/69ef10b47146e04fbe6d4363.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/30c9a3c424abbef33fd4f1d00eb09b0c.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 23:30 30/11 Fakel vs Spartak Moscow [A Long 2] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/69ef10b47146e04fbe6d4363.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/30c9a3c424abbef33fd4f1d00eb09b0c.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 23:30 30/11 Fakel vs Spartak Moscow [A Long 2] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/69ef10b47146e04fbe6d4363.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/bcfe797437f18526ff4e62177021f638.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 07:30 01/12 Houston Rockets vs Los Angeles Lakers [WEM BY] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/6ad310e0f72fb30b98548582.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/bcfe797437f18526ff4e62177021f638.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 07:30 01/12 Houston Rockets vs Los Angeles Lakers [WEM BY] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/6ad310e0f72fb30b98548582.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/bcfe797437f18526ff4e62177021f638.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 07:30 01/12 Houston Rockets vs Los Angeles Lakers [WEM BY 2] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/6ad310e0f72fb30b98548582.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/bcfe797437f18526ff4e62177021f638.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 07:30 01/12 Houston Rockets vs Los Angeles Lakers [WEM BY 2] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/6ad310e0f72fb30b98548582.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/42d7b5ec22b2eb411d68f94a04eab742.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 08:00 01/12 Dallas Mavericks vs Boston Celtics [Titan] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/69d37c3a4da3e15776b6db56.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/42d7b5ec22b2eb411d68f94a04eab742.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 08:00 01/12 Dallas Mavericks vs Boston Celtics [Titan] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/69d37c3a4da3e15776b6db56.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/42d7b5ec22b2eb411d68f94a04eab742.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 08:00 01/12 Dallas Mavericks vs Boston Celtics [Titan 2] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/69d37c3a4da3e15776b6db56.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/42d7b5ec22b2eb411d68f94a04eab742.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 08:00 01/12 Dallas Mavericks vs Boston Celtics [Titan 2] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/69d37c3a4da3e15776b6db56.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/1fc010aba7ac510b5364e5f76ca4f060.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 10:00 01/12 Sacramento Kings vs New Orleans Pelicans [WEM BY] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/6ad310e0f72fb30b98548582.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/1fc010aba7ac510b5364e5f76ca4f060.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 10:00 01/12 Sacramento Kings vs New Orleans Pelicans [WEM BY] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl005.com/live/6ad310e0f72fb30b98548582.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/1fc010aba7ac510b5364e5f76ca4f060.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 10:00 01/12 Sacramento Kings vs New Orleans Pelicans [WEM BY 2] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/6ad310e0f72fb30b98548582.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/1fc010aba7ac510b5364e5f76ca4f060.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 10:00 01/12 Sacramento Kings vs New Orleans Pelicans [WEM BY 2] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangnyc.com/
+#EXTVLCOPT:http-origin=https://gavangnyc.com
+https://playback.livetl004.com/live/6ad310e0f72fb30b98548582.flv
