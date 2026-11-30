@@ -6,17 +6,24 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from playwright.sync_api import sync_playwright
 
-FB_CONTENT_API = "https://gavang1.org/wp-json/ba/v1/update-content"
-BB_CONTENT_API = "https://gavang1.org/app/uploads/match-content/update-bb-content.json"
-HOME_URL = "https://gavang1.org/"
+BASE_SITE_URL = "https://gavangnyc.com"
+FB_CONTENT_APIS = (
+    "https://gavangnyc.com/app/uploads/match-content/update-content.json",
+    "https://gavangnyc.com/wp-json/ba/v1/update-content",
+    "https://gavang1.org/wp-json/ba/v1/update-content",
+)
+BB_CONTENT_APIS = (
+    "https://gavangnyc.com/app/uploads/match-content/update-bb-content.json",
+    "https://gavang1.org/app/uploads/match-content/update-bb-content.json",
+)
 LIVE_DATA_API = "https://seo.alpro-api-service.com/v1/live-data"
 BB_LIVE_DATA_API = "https://seo.alpro-api-service.com/v1/bb-live-data"
 
 OUTPUT_M3U = "playlist.m3u"
 GROUP_FOOTBALL = "Gà Vàng 24H - Bóng Đá"
 GROUP_BASKETBALL = "Gà Vàng 24H - Bóng Rổ"
-REFERER_URL = "https://gavang1.org/"
-ORIGIN_URL = "https://gavang1.org"
+REFERER_URL = f"{BASE_SITE_URL}/"
+ORIGIN_URL = BASE_SITE_URL
 VN_TZ = timezone(timedelta(hours=7))
 
 TIMESTAMP_OFFSET_HOURS = 4
@@ -137,7 +144,7 @@ def fetch_status_maps():
     bb_map = {}
     bb_ids = set()
 
-    raw_fb = fetch_text(LIVE_DATA_API)
+    raw_fb = fetch_text(LIVE_DATA_API, quiet_404=True)
     if raw_fb:
         try:
             data_fb = json.loads(raw_fb)
@@ -151,7 +158,7 @@ def fetch_status_maps():
         except Exception:
             pass
 
-    raw_bb = fetch_text(BB_LIVE_DATA_API)
+    raw_bb = fetch_text(BB_LIVE_DATA_API, quiet_404=True)
     if raw_bb:
         try:
             data_bb = json.loads(raw_bb)
@@ -187,15 +194,19 @@ def extract_live_content_from_api(api_url, quiet_404=False):
 def extract_html_blobs():
     blobs = []
 
-    fb_html = extract_live_content_from_api(FB_CONTENT_API, quiet_404=False)
-    if fb_html:
-        blobs.append((fb_html, "football"))
+    for api_url in FB_CONTENT_APIS:
+        fb_html = extract_live_content_from_api(api_url, quiet_404=True)
+        if fb_html:
+            blobs.append((fb_html, "football"))
+            break
 
-    bb_html = extract_live_content_from_api(BB_CONTENT_API, quiet_404=True)
-    if bb_html:
-        blobs.append((bb_html, "basketball"))
+    for api_url in BB_CONTENT_APIS:
+        bb_html = extract_live_content_from_api(api_url, quiet_404=True)
+        if bb_html:
+            blobs.append((bb_html, "basketball"))
+            break
 
-    home_html = fetch_text(HOME_URL)
+    home_html = fetch_text(f"{BASE_SITE_URL}/", quiet_404=True)
     if home_html and "match-card" in home_html:
         blobs.append((home_html, None))
 
@@ -405,7 +416,7 @@ def collect_match_streams_playwright(page, match_obj):
             page.wait_for_selector(".commentator-card", timeout=4000)
         except Exception:
             pass
-        page.wait_for_timeout(700)
+        page.wait_for_timeout(800)
 
         cards = page.locator(".commentator-card")
         count = cards.count()
@@ -435,6 +446,11 @@ def collect_match_streams_playwright(page, match_obj):
             page_html = page.content()
             for m_q in re.finditer(r"(?:[?&]|%3F|%26)(hls|flv)=([^&\"'<>\\]+)", page_html, re.I):
                 add_stream("BLV", m_q.group(1).lower(), urllib.parse.unquote(m_q.group(2)))
+
+            for m_raw in re.finditer(r"https?://[^\s\"'<>\\]+\.(?:m3u8|flv)(?:\?[^\s\"'<>\\]*)?", page_html, re.I):
+                raw_u = m_raw.group(0)
+                stype = "hls" if ".m3u8" in raw_u.lower() else "flv"
+                add_stream("BLV", stype, raw_u)
 
             for media_u in captured_media:
                 stype = "hls" if ".m3u8" in media_u.lower() else "flv"
@@ -472,6 +488,7 @@ def generate_m3u():
             unique_matches.append(m)
 
     unique_matches.sort(key=lambda x: (0 if (x["is_hot"] or x["is_live"]) else 1, x["dt_sort"]))
+    print(f"Tìm thấy {len(unique_matches)} trận phù hợp khung thời gian.")
 
     m3u_lines = ["#EXTM3U", ""]
     total_channels = 0
