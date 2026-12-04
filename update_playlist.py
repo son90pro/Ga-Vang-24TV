@@ -24,7 +24,6 @@ REFERER_URL = f"{BASE_SITE_URL}/"
 ORIGIN_URL = BASE_SITE_URL
 VN_TZ = timezone(timedelta(hours=7))
 
-# Nếu timestamp từ data-match-time bị lệch so với giờ thực tế trên web, chỉnh OFFSET_HOURS
 TIMESTAMP_OFFSET_HOURS = 4
 ALLOWED_PROTOCOLS = ("hls", "flv")
 
@@ -33,7 +32,7 @@ VI_CASTER_HINTS = (
     "wem by", "titan", "naruto", "đoàn dự", "rio", "blv", "tiếng việt",
     "việt", "bình luận", "sơn", "hải", "minh", "tuấn", "nam", "huy",
     "quân", "khoa", "đạt", "phong", "linh", "hoàng", "dũng", "thắng",
-    "tùng", "long", "phúc", "giàng a dân", "cá", "gà"
+    "tùng", "long", "phúc", "giàng a dân", "cá", "gà", "meomeo"
 )
 STRICT_NON_VI = {"en", "eng", "english", "clean", "raw", "no caster", "n/a", "off-air", "offline"}
 
@@ -125,6 +124,19 @@ def is_in_target_window_vn(dt_vn, is_live):
     start_today = now_vn.replace(hour=0, minute=0, second=0, microsecond=0)
     end_tomorrow = start_today + timedelta(days=2)
     return start_today <= dt_vn < end_tomorrow
+
+
+def is_secondary_stream_label(name):
+    """Loại bỏ các luồng phụ số 2, 3, ... (ví dụ: 'khang hi 2', 'blv 2', 'link 2', 'server 2')."""
+    n = re.sub(r"\s+", " ", (name or "").strip().lower())
+    if not n:
+        return False
+    m = re.search(r"(?:^|\s|[-_#])([2-9]|\d{2,})$", n)
+    if m:
+        return True
+    if re.search(r"\b(?:luồng|link|server|sv|cam|kênh|stream)\s*(?:số\s*)?([2-9]|\d{2,})\b", n):
+        return True
+    return False
 
 
 def caster_priority_score(name):
@@ -361,6 +373,30 @@ def extract_streams_from_embed(embed_url):
     return found
 
 
+def select_primary_hls_flv(items):
+    """Chỉ giữ luồng đầu tiên/chính (bỏ các luồng phụ đuôi 2+), tối đa 1 HLS và 1 FLV."""
+    if not items:
+        return []
+
+    primary_candidates = [x for x in items if not x.get("is_secondary")]
+    pool = primary_candidates if primary_candidates else items
+
+    pool.sort(key=lambda x: (-x["score"], x["order"], 0 if x["stype"] == "hls" else 1))
+
+    picked = []
+    seen_types = set()
+    for item in pool:
+        st = item["stype"]
+        if st in ALLOWED_PROTOCOLS and st not in seen_types:
+            seen_types.add(st)
+            picked.append(item)
+        if len(seen_types) == len(ALLOWED_PROTOCOLS):
+            break
+
+    picked.sort(key=lambda x: 0 if x["stype"] == "hls" else 1)
+    return picked
+
+
 def collect_match_streams_playwright(page, match_obj):
     match_url = match_obj.get("match_url", "")
     match_id = match_obj.get("match_id", "")
@@ -370,8 +406,10 @@ def collect_match_streams_playwright(page, match_obj):
     items = []
     seen_local = set()
     captured_media = []
+    order_counter = 0
 
     def add_stream(caster, stype, surl):
+        nonlocal order_counter
         stype = (stype or "").lower()
         if stype not in ALLOWED_PROTOCOLS:
             return
@@ -386,8 +424,9 @@ def collect_match_streams_playwright(page, match_obj):
             caster_clean = "BLV"
             score = 1
 
+        secondary = is_secondary_stream_label(caster_clean)
         sid = extract_stream_id_from_url(clean_u)
-        key = f"{caster_clean.lower()}|{sid or clean_u}|{stype}"
+        key = f"{sid or clean_u}|{stype}"
         if key in seen_local:
             return
         seen_local.add(key)
@@ -398,7 +437,10 @@ def collect_match_streams_playwright(page, match_obj):
             "surl": clean_u,
             "sid": sid,
             "score": score,
+            "is_secondary": secondary,
+            "order": order_counter,
         })
+        order_counter += 1
 
     def handle_response(resp):
         u = resp.url
@@ -460,12 +502,7 @@ def collect_match_streams_playwright(page, match_obj):
     finally:
         page.remove_listener("response", handle_response)
 
-    items.sort(key=lambda x: (-x["score"], x["caster"].lower(), 0 if x["stype"] == "hls" else 1))
-    has_vi = any(x["score"] == 2 for x in items)
-    if has_vi:
-        filtered = [x for x in items if x["score"] >= 1]
-        return filtered if filtered else items
-    return items
+    return select_primary_hls_flv(items)
 
 
 def generate_m3u():
@@ -518,7 +555,7 @@ def generate_m3u():
             hot_prefix = "🔥 " if m["is_hot"] else ""
 
             for item in streams:
-                global_key = f"{m['match_id']}|{item['caster'].lower()}|{item['surl']}|{item['stype']}"
+                global_key = f"{m['match_id']}|{item['surl']}|{item['stype']}"
                 if global_key in seen_global_lines:
                     continue
                 seen_global_lines.add(global_key)
@@ -547,4 +584,4 @@ def generate_m3u():
 
 if __name__ == "__main__":
     generate_m3u()
-                
+        
