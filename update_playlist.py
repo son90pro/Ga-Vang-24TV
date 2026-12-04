@@ -6,15 +6,13 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from playwright.sync_api import sync_playwright
 
-BASE_SITE_URL = "https://gavangnyc.com"
+BASE_SITE_URL = "https://gavangtvzb.com"
 FB_CONTENT_APIS = (
-    "https://gavangnyc.com/app/uploads/match-content/update-content.json",
-    "https://gavangnyc.com/wp-json/ba/v1/update-content",
-    "https://gavang1.org/wp-json/ba/v1/update-content",
+    "https://gavangtvzb.com/app/uploads/match-content/update-content.json",
+    "https://gavangtvzb.com/wp-json/ba/v1/update-content",
 )
 BB_CONTENT_APIS = (
-    "https://gavangnyc.com/app/uploads/match-content/update-bb-content.json",
-    "https://gavang1.org/app/uploads/match-content/update-bb-content.json",
+    "https://gavangtvzb.com/app/uploads/match-content/update-bb-content.json",
 )
 LIVE_DATA_API = "https://seo.alpro-api-service.com/v1/live-data"
 BB_LIVE_DATA_API = "https://seo.alpro-api-service.com/v1/bb-live-data"
@@ -26,6 +24,7 @@ REFERER_URL = f"{BASE_SITE_URL}/"
 ORIGIN_URL = BASE_SITE_URL
 VN_TZ = timezone(timedelta(hours=7))
 
+# Nếu timestamp từ data-match-time bị lệch so với giờ thực tế trên web, chỉnh OFFSET_HOURS
 TIMESTAMP_OFFSET_HOURS = 4
 ALLOWED_PROTOCOLS = ("hls", "flv")
 
@@ -548,4 +547,4 @@ def generate_m3u():
 
 if __name__ == "__main__":
     generate_m3u()
-    
+                
