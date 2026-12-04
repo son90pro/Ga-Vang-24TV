@@ -1,115 +1,5 @@
 #EXTM3U
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/ba93b52107e379dbcf350e144e0f80a8.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 15:30 04/12 Persik Kediri vs Adhyaksa Farmel FC [khang hi] (HLS)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/6a7c0d8f65997681f18cacc4.m3u8
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/ba93b52107e379dbcf350e144e0f80a8.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 15:30 04/12 Persik Kediri vs Adhyaksa Farmel FC [khang hi] (FLV)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/6a7c0d8f65997681f18cacc4.flv
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/6dff2291fe2e822de2e8068a182c4759.jpg" group-title="Gà Vàng 24H - Bóng Đá",🟢 15:30 04/12 Preston Lions vs Sydney United 58 FC [MeoMeo] (HLS)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/69be75e0a0a45974afb67776.m3u8
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/6dff2291fe2e822de2e8068a182c4759.jpg" group-title="Gà Vàng 24H - Bóng Đá",🟢 15:30 04/12 Preston Lions vs Sydney United 58 FC [MeoMeo] (FLV)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/69be75e0a0a45974afb67776.flv
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/4eceaeddae174577aa2aed681907c7f7.png" group-title="Gà Vàng 24H - Bóng Rổ",🟢 15:30 04/12 lllawarra Hawks vs Sydney Kings [Titan] (HLS)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/69d37c3a4da3e15776b6db56.m3u8
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/4eceaeddae174577aa2aed681907c7f7.png" group-title="Gà Vàng 24H - Bóng Rổ",🟢 15:30 04/12 lllawarra Hawks vs Sydney Kings [Titan] (FLV)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/69d37c3a4da3e15776b6db56.flv
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/333df39860930a21cf72b4e9664723ab.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 16:30 04/12 FC Tokyo vs Kawasaki Frontale [CRIS] (HLS)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/69aa9525f5ec459ae275b43f.m3u8
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/333df39860930a21cf72b4e9664723ab.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 16:30 04/12 FC Tokyo vs Kawasaki Frontale [CRIS] (FLV)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/69aa9525f5ec459ae275b43f.flv
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/7f2bc97a07e69fe0570b885a95cc54d1.png" group-title="Gà Vàng 24H - Bóng Rổ",🟢 17:00 04/12 Perth Lynx Women vs Sydney Flames Women [WEM BY] (HLS)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/6ad310e0f72fb30b98548582.m3u8
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/7f2bc97a07e69fe0570b885a95cc54d1.png" group-title="Gà Vàng 24H - Bóng Rổ",🟢 17:00 04/12 Perth Lynx Women vs Sydney Flames Women [WEM BY] (FLV)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/6ad310e0f72fb30b98548582.flv
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/99dd3ac7267c0e3870d9ad785e6f9661.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 18:00 04/12 CLB TPHCM vs Nam Dinh FC [SAITAMA] (HLS)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/69f42e961f739deff81510c0.m3u8
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/99dd3ac7267c0e3870d9ad785e6f9661.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 18:00 04/12 CLB TPHCM vs Nam Dinh FC [SAITAMA] (FLV)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/69f42e961f739deff81510c0.flv
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/0a4ee95c786c21ca8d55cc3e01bae44f.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 18:30 04/12 Odisha FC vs Bengaluru FC [Lucie23] (HLS)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/6ae3500b1ba0f2f86b29d7a5.m3u8
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/0a4ee95c786c21ca8d55cc3e01bae44f.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 18:30 04/12 Odisha FC vs Bengaluru FC [Lucie23] (FLV)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/6ae3500b1ba0f2f86b29d7a5.flv
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/0ef4bf20fbdcd89b1d7cb4a9b29f0f5a.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 18:35 04/12 Jilin Northeast Tigers vs Liaoning Flying Leopards [Titan] (HLS)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/69d37c3a4da3e15776b6db56.m3u8
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/0ef4bf20fbdcd89b1d7cb4a9b29f0f5a.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 18:35 04/12 Jilin Northeast Tigers vs Liaoning Flying Leopards [Titan] (FLV)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/69d37c3a4da3e15776b6db56.flv
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/e968db5c732912f533c10dd5eb9da8fd.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 19:00 04/12 Rayong FC vs Sukhothai FC [cố tư nghiêm] (HLS)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/69a1aaa7230584579e2d5ce1.m3u8
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/e968db5c732912f533c10dd5eb9da8fd.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 19:00 04/12 Rayong FC vs Sukhothai FC [cố tư nghiêm] (FLV)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/69a1aaa7230584579e2d5ce1.flv
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/76db1148a0e8a7c8e98ab05814cab691.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 19:00 04/12 Dewa United vs Madura United [KAYTI] (HLS)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/69b8e6f43bcf2231c35d5144.m3u8
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/76db1148a0e8a7c8e98ab05814cab691.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 19:00 04/12 Dewa United vs Madura United [KAYTI] (FLV)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/69b8e6f43bcf2231c35d5144.flv
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/837cf9a178940067578b7343018e003a.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 19:00 04/12 Bhayangkara Presisi Indonesia FC vs Persija Jakarta [SiêU QuậY] (HLS)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/6a2a59b347bbddd62a8dc4e4.m3u8
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/837cf9a178940067578b7343018e003a.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 19:00 04/12 Bhayangkara Presisi Indonesia FC vs Persija Jakarta [SiêU QuậY] (FLV)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/6a2a59b347bbddd62a8dc4e4.flv
-
 #EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/e5516d35314acec9169f33834a199842.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 19:40 04/12 Neom SC vs Al Kholood [namiiu] (HLS)
 #EXTVLCOPT:http-referrer=https://gavangtvzb.com/
 #EXTVLCOPT:http-origin=https://gavangtvzb.com
@@ -140,16 +30,6 @@ https://playback.livetl005.com/live/6a5df755b89dded67b39b8bc.m3u8
 #EXTVLCOPT:http-origin=https://gavangtvzb.com
 https://playback.livetl005.com/live/6a5df755b89dded67b39b8bc.flv
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/142f3c0514bb9729cd759402938856f4.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 20:00 04/12 Kelantan Red Warrior vs Negeri Sembilan [gohannguyen] (HLS)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/6aef22d1f72fb30b985aafbe.m3u8
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/142f3c0514bb9729cd759402938856f4.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 20:00 04/12 Kelantan Red Warrior vs Negeri Sembilan [gohannguyen] (FLV)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/6aef22d1f72fb30b985aafbe.flv
-
 #EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/21649c3d173c8f4ec9d526432ad9f088.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 21:00 04/12 East Bengal FC vs Punjab FC [Lucie23] (HLS)
 #EXTVLCOPT:http-referrer=https://gavangtvzb.com/
 #EXTVLCOPT:http-origin=https://gavangtvzb.com
@@ -179,6 +59,26 @@ https://playback.livetl005.com/live/69ef10b47146e04fbe6d4363.m3u8
 #EXTVLCOPT:http-referrer=https://gavangtvzb.com/
 #EXTVLCOPT:http-origin=https://gavangtvzb.com
 https://playback.livetl005.com/live/69ef10b47146e04fbe6d4363.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/b966ea6b6184429edfadc0d8b18781e6.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 23:00 04/12 Pardubice vs Slavia Praha [MáN NúI] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
+#EXTVLCOPT:http-origin=https://gavangtvzb.com
+https://playback.livetl005.com/live/69cf6331585c5992182f4160.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/b966ea6b6184429edfadc0d8b18781e6.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 23:00 04/12 Pardubice vs Slavia Praha [MáN NúI] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
+#EXTVLCOPT:http-origin=https://gavangtvzb.com
+https://playback.livetl005.com/live/69cf6331585c5992182f4160.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/26cece8c2572a1d82b90fefc2c71e8ad.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 23:30 04/12 FC Dynamo Makhachkala vs Krylya Sovetov [namiiu] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
+#EXTVLCOPT:http-origin=https://gavangtvzb.com
+https://playback.livetl005.com/live/6afd3d6e53914a788517a0db.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/26cece8c2572a1d82b90fefc2c71e8ad.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 23:30 04/12 FC Dynamo Makhachkala vs Krylya Sovetov [namiiu] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
+#EXTVLCOPT:http-origin=https://gavangtvzb.com
+https://playback.livetl005.com/live/6afd3d6e53914a788517a0db.flv
 
 #EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/8739d9ef9a67d757cc8ef67d12c58f62.png" group-title="Gà Vàng 24H - Bóng Đá",🔥 🟢 00:30 05/12 Arminia Bielefeld vs Dynamo Dresden [Lá Chanh] (HLS)
 #EXTVLCOPT:http-referrer=https://gavangtvzb.com/
