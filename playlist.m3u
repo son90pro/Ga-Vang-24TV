@@ -1,35 +1,5 @@
 #EXTM3U
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/df2ae58b9e658494b940b0bd782901b8.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 17:00 05/12 Hoang Anh Gia Lai vs Binh Phuoc [SiêU QuậY] (HLS)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/6a2a59b347bbddd62a8dc4e4.m3u8
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/df2ae58b9e658494b940b0bd782901b8.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 17:00 05/12 Hoang Anh Gia Lai vs Binh Phuoc [SiêU QuậY] (FLV)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/6a2a59b347bbddd62a8dc4e4.flv
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/8a9ec4110d3ec2f7adb5b2531bfa064e.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 18:00 05/12 Gia Dinh vs Huda Hue [namiiu] (HLS)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/6afd3d6e53914a788517a0db.m3u8
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/8a9ec4110d3ec2f7adb5b2531bfa064e.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 18:00 05/12 Gia Dinh vs Huda Hue [namiiu] (FLV)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/6afd3d6e53914a788517a0db.flv
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/16b802abec41440eb4996fc68f16125b.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 18:00 05/12 PVF CAND vs Thai Nguyen [ĐOÀN DỰ] (HLS)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/6a5df755b89dded67b39b8bc.m3u8
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/16b802abec41440eb4996fc68f16125b.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 18:00 05/12 PVF CAND vs Thai Nguyen [ĐOÀN DỰ] (FLV)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/6a5df755b89dded67b39b8bc.flv
-
 #EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/559cfc139ec9e214e54b4ddae5d1cba7.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 18:35 05/12 Beijing Royal Fighters vs Beijing Shougang Ducks [Titan] (HLS)
 #EXTVLCOPT:http-referrer=https://gavangtvzb.com/
 #EXTVLCOPT:http-origin=https://gavangtvzb.com
@@ -69,6 +39,16 @@ https://playback.livetl005.com/live/69aa9525f5ec459ae275b43f.m3u8
 #EXTVLCOPT:http-referrer=https://gavangtvzb.com/
 #EXTVLCOPT:http-origin=https://gavangtvzb.com
 https://playback.livetl005.com/live/69aa9525f5ec459ae275b43f.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/f08f87259dc2abc1449b67081e8b7f83.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 19:30 05/12 Middlesbrough vs Derby County [SiêU QuậY] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
+#EXTVLCOPT:http-origin=https://gavangtvzb.com
+https://playback.livetl005.com/live/6a2a59b347bbddd62a8dc4e4.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/f08f87259dc2abc1449b67081e8b7f83.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 19:30 05/12 Middlesbrough vs Derby County [SiêU QuậY] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
+#EXTVLCOPT:http-origin=https://gavangtvzb.com
+https://playback.livetl005.com/live/6a2a59b347bbddd62a8dc4e4.flv
 
 #EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/8db7260a18b1be68e8710cfdbf6be3df.png" group-title="Gà Vàng 24H - Bóng Đá",🔥 🟢 20:00 05/12 Racing Santander vs Deportivo La Coruna [Lucie23] (HLS)
 #EXTVLCOPT:http-referrer=https://gavangtvzb.com/
@@ -189,6 +169,16 @@ https://playback.livetl005.com/live/6ae3500b1ba0f2f86b29d7a5.m3u8
 #EXTVLCOPT:http-referrer=https://gavangtvzb.com/
 #EXTVLCOPT:http-origin=https://gavangtvzb.com
 https://playback.livetl005.com/live/6ae3500b1ba0f2f86b29d7a5.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/783ce34336f24424a273c5c2403a3cb1.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 22:30 05/12 Nacional da Madeira vs Benfica [KAYTI] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
+#EXTVLCOPT:http-origin=https://gavangtvzb.com
+https://playback.livetl005.com/live/69b8e6f43bcf2231c35d5144.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/783ce34336f24424a273c5c2403a3cb1.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 22:30 05/12 Nacional da Madeira vs Benfica [KAYTI] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
+#EXTVLCOPT:http-origin=https://gavangtvzb.com
+https://playback.livetl005.com/live/69b8e6f43bcf2231c35d5144.flv
 
 #EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/28e94925fdcc848f86a544a1cedcceed.png" group-title="Gà Vàng 24H - Bóng Đá",🔥 🟢 23:15 05/12 LOSC vs Auxerre [namiiu] (HLS)
 #EXTVLCOPT:http-referrer=https://gavangtvzb.com/
