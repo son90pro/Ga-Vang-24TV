@@ -1,104 +1,74 @@
 #EXTM3U
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/3f82122a48e98eaccc5e71307eba801a.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 07:30 06/12 Detroit Pistons vs Boston Celtics [WEM BY] (HLS)
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/3e84532fe72df7eb08df1f713dca9532.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 17:00 06/12 Ba Ria Vung Tau FC vs Dong Thap [RIO] (HLS)
 #EXTVLCOPT:http-referrer=https://gavangtvzb.com/
 #EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/6ad310e0f72fb30b98548582.m3u8
+https://playback.livetl005.com/live/6a01a2511e8555d7a3685f5c.m3u8
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/3f82122a48e98eaccc5e71307eba801a.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 07:30 06/12 Detroit Pistons vs Boston Celtics [WEM BY] (FLV)
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/3e84532fe72df7eb08df1f713dca9532.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 17:00 06/12 Ba Ria Vung Tau FC vs Dong Thap [RIO] (FLV)
 #EXTVLCOPT:http-referrer=https://gavangtvzb.com/
 #EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/6ad310e0f72fb30b98548582.flv
+https://playback.livetl005.com/live/6a01a2511e8555d7a3685f5c.flv
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/9c9f1dccf134c74c3ed72c6e587bf618.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 07:40 06/12 New England Revolution vs Columbus Crew [khang hi] (HLS)
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/5452226660be0829fdb40967dd4b0b77.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 18:00 06/12 TTBD Phu Dong vs Cong An Ha Noi FC [Lữ Bố.vip] (HLS)
 #EXTVLCOPT:http-referrer=https://gavangtvzb.com/
 #EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/6a7c0d8f65997681f18cacc4.m3u8
+https://playback.livetl005.com/live/6a9776215126529dede9bf51.m3u8
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/9c9f1dccf134c74c3ed72c6e587bf618.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 07:40 06/12 New England Revolution vs Columbus Crew [khang hi] (FLV)
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/5452226660be0829fdb40967dd4b0b77.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 18:00 06/12 TTBD Phu Dong vs Cong An Ha Noi FC [Lữ Bố.vip] (FLV)
 #EXTVLCOPT:http-referrer=https://gavangtvzb.com/
 #EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/6a7c0d8f65997681f18cacc4.flv
+https://playback.livetl005.com/live/6a9776215126529dede9bf51.flv
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/dbdd1921a24554505fe47e061ca75005.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 09:00 06/12 Wellington Phoenix vs Adelaide United [MeoMeo] (HLS)
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/7f95b001711ce3978d498602e1d2c9fd.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 18:00 06/12 Song Lam Nghe An vs Thanh Hoa [SAITAMA] (HLS)
 #EXTVLCOPT:http-referrer=https://gavangtvzb.com/
 #EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/69be75e0a0a45974afb67776.m3u8
+https://playback.livetl005.com/live/69f42e961f739deff81510c0.m3u8
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/dbdd1921a24554505fe47e061ca75005.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 09:00 06/12 Wellington Phoenix vs Adelaide United [MeoMeo] (FLV)
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/7f95b001711ce3978d498602e1d2c9fd.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 18:00 06/12 Song Lam Nghe An vs Thanh Hoa [SAITAMA] (FLV)
 #EXTVLCOPT:http-referrer=https://gavangtvzb.com/
 #EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/69be75e0a0a45974afb67776.flv
+https://playback.livetl005.com/live/69f42e961f739deff81510c0.flv
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/2addd50487c8f61276d5fff8714f6a5c.png" group-title="Gà Vàng 24H - Bóng Đá",🔥 🟢 10:00 06/12 Cruz Azul vs Toluca [khang hi] (HLS)
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/8781d3f729c7f3a9baacbee4385f7c84.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 18:00 06/12 Becamex Binh Duong vs Khanh Hoa [Lucie23] (HLS)
 #EXTVLCOPT:http-referrer=https://gavangtvzb.com/
 #EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/6a7c0d8f65997681f18cacc4.m3u8
+https://playback.livetl005.com/live/6ae3500b1ba0f2f86b29d7a5.m3u8
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/2addd50487c8f61276d5fff8714f6a5c.png" group-title="Gà Vàng 24H - Bóng Đá",🔥 🟢 10:00 06/12 Cruz Azul vs Toluca [khang hi] (FLV)
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/8781d3f729c7f3a9baacbee4385f7c84.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 18:00 06/12 Becamex Binh Duong vs Khanh Hoa [Lucie23] (FLV)
 #EXTVLCOPT:http-referrer=https://gavangtvzb.com/
 #EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/6a7c0d8f65997681f18cacc4.flv
+https://playback.livetl005.com/live/6ae3500b1ba0f2f86b29d7a5.flv
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/4512175b1415f69816e816160093bcc0.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 10:00 06/12 Portland Trail Blazers vs Memphis Grizzlies [Titan] (HLS)
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/c4e143e537412003565cdb7c2d212538.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 18:00 06/12 Shanghai Port FC vs Yunnan Yukun [ĐOÀN DỰ] (HLS)
 #EXTVLCOPT:http-referrer=https://gavangtvzb.com/
 #EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/69d37c3a4da3e15776b6db56.m3u8
+https://playback.livetl005.com/live/6a5df755b89dded67b39b8bc.m3u8
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/4512175b1415f69816e816160093bcc0.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 10:00 06/12 Portland Trail Blazers vs Memphis Grizzlies [Titan] (FLV)
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/c4e143e537412003565cdb7c2d212538.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 18:00 06/12 Shanghai Port FC vs Yunnan Yukun [ĐOÀN DỰ] (FLV)
 #EXTVLCOPT:http-referrer=https://gavangtvzb.com/
 #EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/69d37c3a4da3e15776b6db56.flv
+https://playback.livetl005.com/live/6a5df755b89dded67b39b8bc.flv
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/c81d5ff7a33a4f6a9312a8703f619352.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 12:00 06/12 Sanfrecce Hiroshima vs Vissel Kobe [MáN NúI] (HLS)
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/479d859dacd00866ef0da188c0617234.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 18:00 06/12 Than Quang Ninh vs Binh Dinh [MáN NúI] (HLS)
 #EXTVLCOPT:http-referrer=https://gavangtvzb.com/
 #EXTVLCOPT:http-origin=https://gavangtvzb.com
 https://playback.livetl005.com/live/69cf6331585c5992182f4160.m3u8
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/c81d5ff7a33a4f6a9312a8703f619352.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 12:00 06/12 Sanfrecce Hiroshima vs Vissel Kobe [MáN NúI] (FLV)
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/479d859dacd00866ef0da188c0617234.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 18:00 06/12 Than Quang Ninh vs Binh Dinh [MáN NúI] (FLV)
 #EXTVLCOPT:http-referrer=https://gavangtvzb.com/
 #EXTVLCOPT:http-origin=https://gavangtvzb.com
 https://playback.livetl005.com/live/69cf6331585c5992182f4160.flv
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/ee2117f952745163fecfa4b74a6a2bea.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 12:00 06/12 Jeonbuk Hyundai Motors vs Incheon United [Lá Chanh] (HLS)
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/c2cd1a6cdd056ae31e0712d5f4f97c9b.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 18:15 06/12 SC Heerenveen vs SC Cambuur Leeuwarden [Cá MậP] (HLS)
 #EXTVLCOPT:http-referrer=https://gavangtvzb.com/
 #EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/6acdcf4a1ba0f2f86b254fe9.m3u8
+https://playback.livetl005.com/live/6a0c7c4b1ae4d6db02433c48.m3u8
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/ee2117f952745163fecfa4b74a6a2bea.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 12:00 06/12 Jeonbuk Hyundai Motors vs Incheon United [Lá Chanh] (FLV)
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/c2cd1a6cdd056ae31e0712d5f4f97c9b.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 18:15 06/12 SC Heerenveen vs SC Cambuur Leeuwarden [Cá MậP] (FLV)
 #EXTVLCOPT:http-referrer=https://gavangtvzb.com/
 #EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/6acdcf4a1ba0f2f86b254fe9.flv
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/090eeb1513e8f1d0cf6d8647d10b2eea.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 12:00 06/12 Daejeon Citizen vs Ulsan HD FC [namiiu] (HLS)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/6afd3d6e53914a788517a0db.m3u8
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/090eeb1513e8f1d0cf6d8647d10b2eea.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 12:00 06/12 Daejeon Citizen vs Ulsan HD FC [namiiu] (FLV)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/6afd3d6e53914a788517a0db.flv
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/771a93ae7f62b1a47a71c3d62b89dca3.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 12:00 06/12 Gangwon FC vs FC Seoul [NGƯỜI KIẾN] (HLS)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/6a439a7fb89dded67b208b87.m3u8
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/771a93ae7f62b1a47a71c3d62b89dca3.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 12:00 06/12 Gangwon FC vs FC Seoul [NGƯỜI KIẾN] (FLV)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/6a439a7fb89dded67b208b87.flv
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/eba4bbba15054de591179e0001ab718b.png" group-title="Gà Vàng 24H - Bóng Rổ",🟢 13:00 06/12 Sydney Kings vs Perth Wildcats [WEM BY] (HLS)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/6ad310e0f72fb30b98548582.m3u8
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/eba4bbba15054de591179e0001ab718b.png" group-title="Gà Vàng 24H - Bóng Rổ",🟢 13:00 06/12 Sydney Kings vs Perth Wildcats [WEM BY] (FLV)
-#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
-#EXTVLCOPT:http-origin=https://gavangtvzb.com
-https://playback.livetl005.com/live/6ad310e0f72fb30b98548582.flv
+https://playback.livetl005.com/live/6a0c7c4b1ae4d6db02433c48.flv
 
 #EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/51474fb68c7da46b9c20ebddccec7766.png" group-title="Gà Vàng 24H - Bóng Đá",🔥 🟢 18:30 06/12 Genoa vs Torino [SiêU QuậY] (HLS)
 #EXTVLCOPT:http-referrer=https://gavangtvzb.com/
@@ -230,6 +200,16 @@ https://playback.livetl005.com/live/6a2a59b347bbddd62a8dc4e4.m3u8
 #EXTVLCOPT:http-origin=https://gavangtvzb.com
 https://playback.livetl005.com/live/6a2a59b347bbddd62a8dc4e4.flv
 
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/49f8b0ef2ed529b44dba6ebb99a0d5ff.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 06:00 07/12 New York Knicks vs Washington Wizards [Titan] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
+#EXTVLCOPT:http-origin=https://gavangtvzb.com
+https://playback.livetl005.com/live/69d37c3a4da3e15776b6db56.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/49f8b0ef2ed529b44dba6ebb99a0d5ff.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 06:00 07/12 New York Knicks vs Washington Wizards [Titan] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
+#EXTVLCOPT:http-origin=https://gavangtvzb.com
+https://playback.livetl005.com/live/69d37c3a4da3e15776b6db56.flv
+
 #EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/319e03be75fee4098a83b1d0e01940b7.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 07:00 07/12 Oklahoma City Thunder vs Los Angeles Lakers [WEM BY] (HLS)
 #EXTVLCOPT:http-referrer=https://gavangtvzb.com/
 #EXTVLCOPT:http-origin=https://gavangtvzb.com
@@ -240,6 +220,16 @@ https://playback.livetl005.com/live/6ad310e0f72fb30b98548582.m3u8
 #EXTVLCOPT:http-origin=https://gavangtvzb.com
 https://playback.livetl005.com/live/6ad310e0f72fb30b98548582.flv
 
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/403a12aa187f47045c18d137cd8103dc.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 09:00 07/12 Denver Nuggets vs Sacramento Kings [Titan] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
+#EXTVLCOPT:http-origin=https://gavangtvzb.com
+https://playback.livetl005.com/live/69d37c3a4da3e15776b6db56.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/403a12aa187f47045c18d137cd8103dc.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 09:00 07/12 Denver Nuggets vs Sacramento Kings [Titan] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
+#EXTVLCOPT:http-origin=https://gavangtvzb.com
+https://playback.livetl005.com/live/69d37c3a4da3e15776b6db56.flv
+
 #EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/b3a61f88692a8a3836f3b93ba65b98da.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 17:00 07/12 Changwon LG Sakers vs Seoul SK Knights [WEM BY] (HLS)
 #EXTVLCOPT:http-referrer=https://gavangtvzb.com/
 #EXTVLCOPT:http-origin=https://gavangtvzb.com
@@ -249,3 +239,13 @@ https://playback.livetl005.com/live/6ad310e0f72fb30b98548582.m3u8
 #EXTVLCOPT:http-referrer=https://gavangtvzb.com/
 #EXTVLCOPT:http-origin=https://gavangtvzb.com
 https://playback.livetl005.com/live/6ad310e0f72fb30b98548582.flv
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/f7ad4ca154d205eb1799c5a1d1ff3370.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 18:35 07/12 Shanxi Loongs Fenjiu vs Beijing Shougang Ducks [Titan] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
+#EXTVLCOPT:http-origin=https://gavangtvzb.com
+https://playback.livetl005.com/live/69d37c3a4da3e15776b6db56.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/f7ad4ca154d205eb1799c5a1d1ff3370.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 18:35 07/12 Shanxi Loongs Fenjiu vs Beijing Shougang Ducks [Titan] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangtvzb.com/
+#EXTVLCOPT:http-origin=https://gavangtvzb.com
+https://playback.livetl005.com/live/69d37c3a4da3e15776b6db56.flv
