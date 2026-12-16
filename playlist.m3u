@@ -1,74 +1,14 @@
 #EXTM3U
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/0a4ee95c786c21ca8d55cc3e01bae44f.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 21:00 16/12 Odisha FC vs Hyderabad FC [namiiu] (HLS)
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/6a5153c73922a32013b9bc6cfbc20b26.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 03:45 17/12 SCP vs Atletico Clube Purtugal [Cá MậP] (HLS)
 #EXTVLCOPT:http-referrer=https://gavang.uk.net/
 #EXTVLCOPT:http-origin=https://gavang.uk.net
-https://playback.livetl005.com/live/6afd3d6e53914a788517a0db.m3u8
+https://playback.livetl005.com/live/6a0c7c4b1ae4d6db02433c48.m3u8
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/0a4ee95c786c21ca8d55cc3e01bae44f.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 21:00 16/12 Odisha FC vs Hyderabad FC [namiiu] (FLV)
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/6a5153c73922a32013b9bc6cfbc20b26.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 03:45 17/12 SCP vs Atletico Clube Purtugal [Cá MậP] (FLV)
 #EXTVLCOPT:http-referrer=https://gavang.uk.net/
 #EXTVLCOPT:http-origin=https://gavang.uk.net
-https://playback.livetl005.com/live/6afd3d6e53914a788517a0db.flv
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/625f099ab7eeec5bde434ec68723fdff.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 21:30 16/12 Al Fateh vs Al Kholood [Lá Chanh] (HLS)
-#EXTVLCOPT:http-referrer=https://gavang.uk.net/
-#EXTVLCOPT:http-origin=https://gavang.uk.net
-https://playback.livetl005.com/live/6acdcf4a1ba0f2f86b254fe9.m3u8
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/625f099ab7eeec5bde434ec68723fdff.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 21:30 16/12 Al Fateh vs Al Kholood [Lá Chanh] (FLV)
-#EXTVLCOPT:http-referrer=https://gavang.uk.net/
-#EXTVLCOPT:http-origin=https://gavang.uk.net
-https://playback.livetl005.com/live/6acdcf4a1ba0f2f86b254fe9.flv
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/b16d1e3b04364c5cd64203d8b4ef76e2.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 21:45 16/12 Al-Shabab FC vs Neom SC [ĐOÀN DỰ] (HLS)
-#EXTVLCOPT:http-referrer=https://gavang.uk.net/
-#EXTVLCOPT:http-origin=https://gavang.uk.net
-https://playback.livetl005.com/live/6a5df755b89dded67b39b8bc.m3u8
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/b16d1e3b04364c5cd64203d8b4ef76e2.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 21:45 16/12 Al-Shabab FC vs Neom SC [ĐOÀN DỰ] (FLV)
-#EXTVLCOPT:http-referrer=https://gavang.uk.net/
-#EXTVLCOPT:http-origin=https://gavang.uk.net
-https://playback.livetl005.com/live/6a5df755b89dded67b39b8bc.flv
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/d2ba8945533ebbda0bcccf6cf21a4bd4.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 22:00 16/12 El Mokawloon El Arab vs Modern Sport FC [NGƯỜI KIẾN] (HLS)
-#EXTVLCOPT:http-referrer=https://gavang.uk.net/
-#EXTVLCOPT:http-origin=https://gavang.uk.net
-https://playback.livetl005.com/live/6a439a7fb89dded67b208b87.m3u8
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/d2ba8945533ebbda0bcccf6cf21a4bd4.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 22:00 16/12 El Mokawloon El Arab vs Modern Sport FC [NGƯỜI KIẾN] (FLV)
-#EXTVLCOPT:http-referrer=https://gavang.uk.net/
-#EXTVLCOPT:http-origin=https://gavang.uk.net
-https://playback.livetl005.com/live/6a439a7fb89dded67b208b87.flv
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/9cd84c61e7ef480a8dd21c7426f42430.png" group-title="Gà Vàng 24H - Bóng Rổ",🟢 22:00 16/12 Avtodor Saratov vs Enisey [WEM BY] (HLS)
-#EXTVLCOPT:http-referrer=https://gavang.uk.net/
-#EXTVLCOPT:http-origin=https://gavang.uk.net
-https://playback.livetl005.com/live/6ad310e0f72fb30b98548582.m3u8
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/9cd84c61e7ef480a8dd21c7426f42430.png" group-title="Gà Vàng 24H - Bóng Rổ",🟢 22:00 16/12 Avtodor Saratov vs Enisey [WEM BY] (FLV)
-#EXTVLCOPT:http-referrer=https://gavang.uk.net/
-#EXTVLCOPT:http-origin=https://gavang.uk.net
-https://playback.livetl005.com/live/6ad310e0f72fb30b98548582.flv
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/95f41dd3e8e9d2f6006feed0c024dd9e.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 23:00 16/12 Al-Fayha vs Al Nassr [SiêU QuậY] (HLS)
-#EXTVLCOPT:http-referrer=https://gavang.uk.net/
-#EXTVLCOPT:http-origin=https://gavang.uk.net
-https://playback.livetl005.com/live/6a2a59b347bbddd62a8dc4e4.m3u8
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/95f41dd3e8e9d2f6006feed0c024dd9e.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 23:00 16/12 Al-Fayha vs Al Nassr [SiêU QuậY] (FLV)
-#EXTVLCOPT:http-referrer=https://gavang.uk.net/
-#EXTVLCOPT:http-origin=https://gavang.uk.net
-https://playback.livetl005.com/live/6a2a59b347bbddd62a8dc4e4.flv
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/3b720f181ce9993f9422d276acf7b292.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 23:00 16/12 PSG vs Mamelodi Sundowns [A Long] (HLS)
-#EXTVLCOPT:http-referrer=https://gavang.uk.net/
-#EXTVLCOPT:http-origin=https://gavang.uk.net
-https://playback.livetl005.com/live/69ef10b47146e04fbe6d4363.m3u8
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/3b720f181ce9993f9422d276acf7b292.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 23:00 16/12 PSG vs Mamelodi Sundowns [A Long] (FLV)
-#EXTVLCOPT:http-referrer=https://gavang.uk.net/
-#EXTVLCOPT:http-origin=https://gavang.uk.net
-https://playback.livetl005.com/live/69ef10b47146e04fbe6d4363.flv
+https://playback.livetl005.com/live/6a0c7c4b1ae4d6db02433c48.flv
 
 #EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/6f313b682482799762cf60dbc30dbfae.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 07:00 17/12 Indiana Pacers vs Golden State Warriors [Titan] (HLS)
 #EXTVLCOPT:http-referrer=https://gavang.uk.net/
@@ -99,6 +39,16 @@ https://playback.livetl005.com/live/69d37c3a4da3e15776b6db56.m3u8
 #EXTVLCOPT:http-referrer=https://gavang.uk.net/
 #EXTVLCOPT:http-origin=https://gavang.uk.net
 https://playback.livetl005.com/live/69d37c3a4da3e15776b6db56.flv
+
+#EXTINF:-1 tvg-logo="https://img.thesports.com/football/team/962538cccefe2f3c95d40f66ed2bfb71.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 16:30 17/12 Japan U18 vs Korea Republic U18 [KAYTI] (HLS)
+#EXTVLCOPT:http-referrer=https://gavang.uk.net/
+#EXTVLCOPT:http-origin=https://gavang.uk.net
+https://playback.livetl005.com/live/69b8e6f43bcf2231c35d5144.m3u8
+
+#EXTINF:-1 tvg-logo="https://img.thesports.com/football/team/962538cccefe2f3c95d40f66ed2bfb71.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 16:30 17/12 Japan U18 vs Korea Republic U18 [KAYTI] (FLV)
+#EXTVLCOPT:http-referrer=https://gavang.uk.net/
+#EXTVLCOPT:http-origin=https://gavang.uk.net
+https://playback.livetl005.com/live/69b8e6f43bcf2231c35d5144.flv
 
 #EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/8e93da8386dc5b378446762993400ca7.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 17:00 17/12 Ulsan Mobis Phoebus vs Wonju Dongbu Promy [WEM BY] (HLS)
 #EXTVLCOPT:http-referrer=https://gavang.uk.net/
