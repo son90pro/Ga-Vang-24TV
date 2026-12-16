@@ -1,6 +1,7 @@
 import html
 import json
 import re
+import traceback
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -60,10 +61,10 @@ def fetch_text(url, quiet_404=False):
     except urllib.error.HTTPError as e:
         if quiet_404 and e.code == 404:
             return ""
-        print(f"Lỗi tải {url}: {e}")
+        print(f"Lỗi tải {url}: {e}", flush=True)
         return ""
     except Exception as e:
-        print(f"Lỗi tải {url}: {e}")
+        print(f"Lỗi tải {url}: {e}", flush=True)
         return ""
 
 
@@ -127,12 +128,10 @@ def is_in_target_window_vn(dt_vn, is_live):
 
 
 def is_secondary_stream_label(name):
-    """Loại bỏ các luồng phụ số 2, 3, ... (ví dụ: 'khang hi 2', 'blv 2', 'link 2', 'server 2')."""
     n = re.sub(r"\s+", " ", (name or "").strip().lower())
     if not n:
         return False
-    m = re.search(r"(?:^|\s|[-_#])([2-9]|\d{2,})$", n)
-    if m:
+    if re.search(r"(?:^|\s|[-_#])([2-9]|\d{2,})$", n):
         return True
     if re.search(r"\b(?:luồng|link|server|sv|cam|kênh|stream)\s*(?:số\s*)?([2-9]|\d{2,})\b", n):
         return True
@@ -374,7 +373,6 @@ def extract_streams_from_embed(embed_url):
 
 
 def select_primary_hls_flv(items):
-    """Chỉ giữ luồng đầu tiên/chính (bỏ các luồng phụ đuôi 2+), tối đa 1 HLS và 1 FLV."""
     if not items:
         return []
 
@@ -498,7 +496,7 @@ def collect_match_streams_playwright(page, match_obj):
                 add_stream("BLV", stype, media_u)
 
     except Exception as e:
-        print(f"Lỗi mở trận {match_url} ({match_id}): {e}")
+        print(f"Lỗi mở trận {match_url} ({match_id}): {e}", flush=True)
     finally:
         page.remove_listener("response", handle_response)
 
@@ -506,9 +504,10 @@ def collect_match_streams_playwright(page, match_obj):
 
 
 def generate_m3u():
+    print(f"Bắt đầu lấy dữ liệu từ {BASE_SITE_URL}...", flush=True)
     blobs = extract_html_blobs()
     if not blobs:
-        print("Không lấy được dữ liệu danh sách trận.")
+        print("Không lấy được dữ liệu danh sách trận.", flush=True)
         return
 
     fb_map, bb_map, bb_ids = fetch_status_maps()
@@ -524,7 +523,7 @@ def generate_m3u():
             unique_matches.append(m)
 
     unique_matches.sort(key=lambda x: (0 if (x["is_hot"] or x["is_live"]) else 1, x["dt_sort"]))
-    print(f"Tìm thấy {len(unique_matches)} trận phù hợp khung thời gian.")
+    print(f"Tìm thấy {len(unique_matches)} trận phù hợp khung thời gian.", flush=True)
 
     m3u_lines = ["#EXTM3U", ""]
     total_channels = 0
@@ -564,4 +563,4 @@ def generate_m3u():
                 title = f'{hot_prefix}{m["status_icon"]} {m["time"]} {m["home"]} vs {m["away"]} [{item["caster"]}]{proto_tag}'
                 extinf = f'#EXTINF:-1 tvg-logo="{m["logo"]}" group-title="{group_name}",{title}'
                 m3u_lines.append(extinf)
-      
+                m3u_lines.append(f"#EXTVLCOPT:http-referrer=
