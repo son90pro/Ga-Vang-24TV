@@ -563,4 +563,30 @@ def generate_m3u():
                 title = f'{hot_prefix}{m["status_icon"]} {m["time"]} {m["home"]} vs {m["away"]} [{item["caster"]}]{proto_tag}'
                 extinf = f'#EXTINF:-1 tvg-logo="{m["logo"]}" group-title="{group_name}",{title}'
                 m3u_lines.append(extinf)
-                m3u_lines.append(f"#EXTVLCOPT:http-referrer=
+                m3u_lines.append(f"#EXTVLCOPT:http-referrer={REFERER_URL}")
+                m3u_lines.append(f"#EXTVLCOPT:http-origin={ORIGIN_URL}")
+                m3u_lines.append(item["surl"])
+                m3u_lines.append("")
+                total_channels += 1
+                added_for_match += 1
+
+            if added_for_match > 0:
+                matches_with_streams += 1
+
+        browser.close()
+
+    with open(OUTPUT_M3U, "w", encoding="utf-8") as f:
+        f.write("\n".join(m3u_lines).strip() + "\n")
+
+    print(
+        f"Đã cập nhật thành công {matches_with_streams}/{len(unique_matches)} trận ({total_channels} luồng) vào {OUTPUT_M3U}!",
+        flush=True,
+    )
+
+
+if __name__ == "__main__":
+    try:
+        generate_m3u()
+    except Exception:
+        print("Lỗi nghiêm trọng khi chạy update_playlist.py:", flush=True)
+        traceback.print_exc()
