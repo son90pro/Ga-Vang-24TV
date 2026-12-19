@@ -1,5 +1,6 @@
 import html
 import json
+import os
 import re
 import traceback
 import urllib.parse
@@ -7,13 +8,19 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from playwright.sync_api import sync_playwright
 
-BASE_SITE_URL = "https://gavang.uk.net"
+DEFAULT_DOMAIN_CANDIDATES = (
+    "https://gavangtvze.com",
+    "https://gavang.uk.net",
+    "https://gavangtvzb.com",
+)
+
+BASE_SITE_URL = DEFAULT_DOMAIN_CANDIDATES[0]
 FB_CONTENT_APIS = (
-    "https://gavang.uk.net/app/uploads/match-content/update-content.json",
-    "https://gavang.uk.net/wp-json/ba/v1/update-content",
+    f"{BASE_SITE_URL}/app/uploads/match-content/update-content.json",
+    f"{BASE_SITE_URL}/wp-json/ba/v1/update-content",
 )
 BB_CONTENT_APIS = (
-    "https://gavang.uk.net/app/uploads/match-content/update-bb-content.json",
+    f"{BASE_SITE_URL}/app/uploads/match-content/update-bb-content.json",
 )
 LIVE_DATA_API = "https://seo.alpro-api-service.com/v1/live-data"
 BB_LIVE_DATA_API = "https://seo.alpro-api-service.com/v1/bb-live-data"
@@ -84,6 +91,109 @@ def normalize_url(url):
     if u.startswith("/"):
         return urllib.parse.urljoin(REFERER_URL, u)
     return u
+
+
+def _normalize_domain_entry(entry):
+    s = (entry or "").strip().rstrip("/")
+    if not s:
+        return ""
+    if not s.startswith(("http://", "https://")):
+        s = "https://" + s
+    parsed = urllib.parse.urlparse(s)
+    if not parsed.netloc:
+        return ""
+    return f"{parsed.scheme}://{parsed.netloc}"
+
+
+def get_domain_candidates():
+    candidates = []
+    seen = set()
+
+    env_single = _normalize_domain_entry(os.environ.get("GAVANG_BASE_URL", ""))
+    if env_single and env_single not in seen:
+        seen.add(env_single)
+        candidates.append(env_single)
+
+    env_multi = os.environ.get("GAVANG_DOMAINS", "")
+    for part in re.split(r"[,\s;]+", env_multi):
+        d = _normalize_domain_entry(part)
+        if d and d not in seen:
+            seen.add(d)
+            candidates.append(d)
+
+    for raw in DEFAULT_DOMAIN_CANDIDATES:
+        d = _normalize_domain_entry(raw)
+        if d and d not in seen:
+            seen.add(d)
+            candidates.append(d)
+
+    return candidates
+
+
+def resolve_base_domain(candidates):
+    extra_discovered = []
+    seen_probed = set()
+
+    queue = list(candidates)
+    while queue:
+        base = _normalize_domain_entry(queue.pop(0))
+        if not base or base in seen_probed:
+            continue
+        seen_probed.add(base)
+
+        root = base
+        body = ""
+        try:
+            req = urllib.request.Request(
+                f"{base}/",
+                headers={
+                    "User-Agent": "Mozilla/5.0 (Android 16; Mobile; rv:158.0) Gecko/158.0 Firefox/158.0",
+                },
+            )
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                final_url = resp.geturl() or base
+                parsed = urllib.parse.urlparse(final_url)
+                if parsed.scheme and parsed.netloc:
+                    root = f"{parsed.scheme}://{parsed.netloc}"
+                body = resp.read(32768).decode("utf-8", errors="replace")
+        except Exception:
+            pass
+
+        if root not in seen_probed:
+            probe = fetch_text(
+                f"{root}/app/uploads/match-content/update-content.json",
+                quiet_404=True,
+            )
+            if probe and "live_content" in probe:
+                return root
+
+        if body:
+            for m in re.finditer(r"https?://([a-z0-9.-]*gavang[a-z0-9.-]*)", body, re.I):
+                found_root = f"https://{m.group(1).lower().rstrip('/')}"
+                if found_root not in seen_probed and found_root not in extra_discovered:
+                    extra_discovered.append(found_root)
+                    queue.append(found_root)
+
+    return candidates[0] if candidates else DEFAULT_DOMAIN_CANDIDATES[0]
+
+
+def apply_resolved_domain():
+    global BASE_SITE_URL, FB_CONTENT_APIS, BB_CONTENT_APIS, REFERER_URL, ORIGIN_URL
+
+    candidates = get_domain_candidates()
+    resolved = resolve_base_domain(candidates)
+
+    BASE_SITE_URL = resolved
+    REFERER_URL = f"{resolved}/"
+    ORIGIN_URL = resolved
+    FB_CONTENT_APIS = (
+        f"{resolved}/app/uploads/match-content/update-content.json",
+        f"{resolved}/wp-json/ba/v1/update-content",
+    )
+    BB_CONTENT_APIS = (
+        f"{resolved}/app/uploads/match-content/update-bb-content.json",
+    )
+    print(f"Đang sử dụng tên miền: {BASE_SITE_URL}", flush=True)
 
 
 def resolve_vn_datetime(ts_str="", fallback_time_text=""):
@@ -504,7 +614,9 @@ def collect_match_streams_playwright(page, match_obj):
 
 
 def generate_m3u():
+    apply_resolved_domain()
     print(f"Bắt đầu lấy dữ liệu từ {BASE_SITE_URL}...", flush=True)
+
     blobs = extract_html_blobs()
     if not blobs:
         print("Không lấy được dữ liệu danh sách trận.", flush=True)
