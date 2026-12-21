@@ -1,25 +1,5 @@
 #EXTM3U
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/172138a954c51bb257ac1ebaa52f01a1.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 08:00 21/12 Milwaukee Bucks vs Golden State Warriors [WEM BY] (HLS)
-#EXTVLCOPT:http-referrer=https://gavangtvze.com/
-#EXTVLCOPT:http-origin=https://gavangtvze.com
-https://playback.livetl005.com/live/6ad310e0f72fb30b98548582.m3u8
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/172138a954c51bb257ac1ebaa52f01a1.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 08:00 21/12 Milwaukee Bucks vs Golden State Warriors [WEM BY] (FLV)
-#EXTVLCOPT:http-referrer=https://gavangtvze.com/
-#EXTVLCOPT:http-origin=https://gavangtvze.com
-https://playback.livetl005.com/live/6ad310e0f72fb30b98548582.flv
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/848b21021b2a1db7bde95ea52a1e021b.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 10:00 21/12 Los Angeles Clippers vs Indiana Pacers [Titan] (HLS)
-#EXTVLCOPT:http-referrer=https://gavangtvze.com/
-#EXTVLCOPT:http-origin=https://gavangtvze.com
-https://playback.livetl005.com/live/69d37c3a4da3e15776b6db56.m3u8
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/848b21021b2a1db7bde95ea52a1e021b.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 10:00 21/12 Los Angeles Clippers vs Indiana Pacers [Titan] (FLV)
-#EXTVLCOPT:http-referrer=https://gavangtvze.com/
-#EXTVLCOPT:http-origin=https://gavangtvze.com
-https://playback.livetl005.com/live/69d37c3a4da3e15776b6db56.flv
-
 #EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/00454891ef561d6cf70dee0749843c48.png" group-title="Gà Vàng 24H - Bóng Rổ",🟢 15:00 21/12 Southside Women vs Geelong Venom Basketball Women [WEM BY] (HLS)
 #EXTVLCOPT:http-referrer=https://gavangtvze.com/
 #EXTVLCOPT:http-origin=https://gavangtvze.com
@@ -100,6 +80,16 @@ https://playback.livetl005.com/live/6ad310e0f72fb30b98548582.m3u8
 #EXTVLCOPT:http-origin=https://gavangtvze.com
 https://playback.livetl005.com/live/6ad310e0f72fb30b98548582.flv
 
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/c263c2074d8bb88b9f85b0bd573f2d53.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 19:00 21/12 AL jeel vs Al Bukayriyah [NGƯỜI KIẾN] (HLS)
+#EXTVLCOPT:http-referrer=https://gavangtvze.com/
+#EXTVLCOPT:http-origin=https://gavangtvze.com
+https://playback.livetl005.com/live/6a439a7fb89dded67b208b87.m3u8
+
+#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/c263c2074d8bb88b9f85b0bd573f2d53.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 19:00 21/12 AL jeel vs Al Bukayriyah [NGƯỜI KIẾN] (FLV)
+#EXTVLCOPT:http-referrer=https://gavangtvze.com/
+#EXTVLCOPT:http-origin=https://gavangtvze.com
+https://playback.livetl005.com/live/6a439a7fb89dded67b208b87.flv
+
 #EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/7146224d9ef4e5d2eb712b4e71bdfaa4.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 19:15 21/12 Hanoi FC vs Nam Dinh FC [cố tư nghiêm] (HLS)
 #EXTVLCOPT:http-referrer=https://gavangtvze.com/
 #EXTVLCOPT:http-origin=https://gavangtvze.com
@@ -150,16 +140,6 @@ https://playback.livetl005.com/live/6aef22d1f72fb30b985aafbe.m3u8
 #EXTVLCOPT:http-origin=https://gavangtvze.com
 https://playback.livetl005.com/live/6aef22d1f72fb30b985aafbe.flv
 
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/c263c2074d8bb88b9f85b0bd573f2d53.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 21:35 21/12 AL jeel vs Al Bukayriyah [NGƯỜI KIẾN] (HLS)
-#EXTVLCOPT:http-referrer=https://gavangtvze.com/
-#EXTVLCOPT:http-origin=https://gavangtvze.com
-https://playback.livetl005.com/live/6a439a7fb89dded67b208b87.m3u8
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/c263c2074d8bb88b9f85b0bd573f2d53.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 21:35 21/12 AL jeel vs Al Bukayriyah [NGƯỜI KIẾN] (FLV)
-#EXTVLCOPT:http-referrer=https://gavangtvze.com/
-#EXTVLCOPT:http-origin=https://gavangtvze.com
-https://playback.livetl005.com/live/6a439a7fb89dded67b208b87.flv
-
 #EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/aa2d8e24a68822387257f31d692c4297.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 21:45 21/12 Al-Riyadh vs Al-Hilal Saudi FC [namiiu] (HLS)
 #EXTVLCOPT:http-referrer=https://gavangtvze.com/
 #EXTVLCOPT:http-origin=https://gavangtvze.com
@@ -169,16 +149,6 @@ https://playback.livetl005.com/live/6afd3d6e53914a788517a0db.m3u8
 #EXTVLCOPT:http-referrer=https://gavangtvze.com/
 #EXTVLCOPT:http-origin=https://gavangtvze.com
 https://playback.livetl005.com/live/6afd3d6e53914a788517a0db.flv
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/47851b271a18f90c37a6ef34e2bc7e80.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 22:30 21/12 Al Mesaimeer Club vs Al Arabi SC [ĐOÀN DỰ] (HLS)
-#EXTVLCOPT:http-referrer=https://gavangtvze.com/
-#EXTVLCOPT:http-origin=https://gavangtvze.com
-https://playback.livetl005.com/live/6a5df755b89dded67b39b8bc.m3u8
-
-#EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/football/team/47851b271a18f90c37a6ef34e2bc7e80.png" group-title="Gà Vàng 24H - Bóng Đá",🟢 22:30 21/12 Al Mesaimeer Club vs Al Arabi SC [ĐOÀN DỰ] (FLV)
-#EXTVLCOPT:http-referrer=https://gavangtvze.com/
-#EXTVLCOPT:http-origin=https://gavangtvze.com
-https://playback.livetl005.com/live/6a5df755b89dded67b39b8bc.flv
 
 #EXTINF:-1 tvg-logo="https://static.sportsfeed.pro/basketball/team/57c938e35ceb2ee92562a09c4165fb47.png" group-title="Gà Vàng 24H - Bóng Rổ",🔥 🟢 07:00 22/12 Cleveland Cavaliers vs New York Knicks [Titan] (HLS)
 #EXTVLCOPT:http-referrer=https://gavangtvze.com/
