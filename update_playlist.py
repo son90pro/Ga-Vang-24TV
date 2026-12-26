@@ -201,15 +201,21 @@ def resolve_base_domain(candidates):
         if reachable and fallback_alive is None:
             fallback_alive = root
 
-        if _probe_domain_has_matches(root):
+        probe = fetch_text(
+            f"{root}/app/uploads/match-content/update-content.json",
+            quiet_404=True,
+            referer=f"{root}/",
+            origin=root,
+        )
+        if probe and "live_content" in probe and "match-card" in probe:
             return root
 
-        if "match-card" in body:
+        if _probe_domain_has_matches(root):
             return root
 
         for found_root in _extract_domains_from_text(body):
             if found_root not in seen_probed:
-                queue.append(found_root)
+                queue.insert(0, found_root)
 
     if fallback_alive:
         return fallback_alive
@@ -717,8 +723,14 @@ def collect_match_streams_playwright(page, match_obj, debug_idx=0):
                 add_stream("BLV", stype, media_u)
 
         if debug_idx < 3 and not items:
+            title_txt = ""
+            try:
+                title_txt = (page.title() or "").strip()[:80]
+            except Exception:
+                pass
             print(
-                f"[DEBUG #{debug_idx}] {match_id} cards={count} media={len(captured_media)} hints={captured_hints[:3]}",
+                f"[DEBUG #{debug_idx}] {match_id} url={page.url} title={title_txt!r} "
+                f"cards={count} media={len(captured_media)} hints={captured_hints[:3]}",
                 flush=True,
             )
 
@@ -777,6 +789,14 @@ def generate_m3u():
         seen_global_lines = set()
 
         for idx, m in enumerate(unique_matches):
+            if m.get("match_url"):
+                p_old = urllib.parse.urlparse(m["match_url"])
+                if p_old.netloc and f"{p_old.scheme}://{p_old.netloc}" != BASE_SITE_URL:
+                    m["match_url"] = urllib.parse.urljoin(
+                        REFERER_URL,
+                        p_old.path + (f"?{p_old.query}" if p_old.query else ""),
+                    )
+
             streams = collect_match_streams_playwright(page, m, debug_idx=idx)
             if not streams:
                 continue
