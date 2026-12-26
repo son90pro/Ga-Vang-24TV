@@ -9,6 +9,7 @@ from datetime import datetime, timedelta, timezone
 from playwright.sync_api import sync_playwright
 
 DEFAULT_DOMAIN_CANDIDATES = (
+    "https://gavangtv2026f.com",
     "https://gavangtvze.com",
     "https://gavang.uk.net",
     "https://gavangtvzb.com",
@@ -51,16 +52,18 @@ FOOTBALL_LIVE_STATUSES = {"1H", "2H", "HT", "ET", "PEN", "LIVE", "IN_PLAY", "PLA
 END_STATUSES = {"FT", "FINISHED", "ENDED", "CANC", "CANCELLED", "POST", "ABD"}
 
 
-def fetch_text(url, quiet_404=False):
+def fetch_text(url, quiet_404=False, referer=None, origin=None):
     if not url:
         return ""
+    ref = referer if referer is not None else REFERER_URL
+    org = origin if origin is not None else ORIGIN_URL
     try:
         req = urllib.request.Request(
             url,
             headers={
                 "User-Agent": "Mozilla/5.0 (Android 16; Mobile; rv:158.0) Gecko/158.0 Firefox/158.0",
-                "Referer": REFERER_URL,
-                "Origin": ORIGIN_URL,
+                "Referer": ref,
+                "Origin": org,
             },
         )
         with urllib.request.urlopen(req, timeout=15) as resp:
@@ -94,7 +97,7 @@ def normalize_url(url):
 
 
 def _normalize_domain_entry(entry):
-    s = (entry or "").strip().rstrip("/")
+    s = (entry or "").strip().strip('"').strip("'").rstrip("/")
     if not s:
         return ""
     if not s.startswith(("http://", "https://")):
@@ -105,36 +108,70 @@ def _normalize_domain_entry(entry):
     return f"{parsed.scheme}://{parsed.netloc}"
 
 
+def _extract_domains_from_text(text):
+    found = []
+    if not text:
+        return found
+    for m in re.finditer(r"https?://([a-z0-9.-]*gavang[a-z0-9.-]*)", text, re.I):
+        d = _normalize_domain_entry(m.group(0))
+        if d and d not in found:
+            found.append(d)
+    for line in text.splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if "gavang" in line.lower():
+            d = _normalize_domain_entry(line.split()[0])
+            if d and d not in found:
+                found.append(d)
+    return found
+
+
 def get_domain_candidates():
     candidates = []
     seen = set()
 
-    env_single = _normalize_domain_entry(os.environ.get("GAVANG_BASE_URL", ""))
-    if env_single and env_single not in seen:
-        seen.add(env_single)
-        candidates.append(env_single)
-
-    env_multi = os.environ.get("GAVANG_DOMAINS", "")
-    for part in re.split(r"[,\s;]+", env_multi):
-        d = _normalize_domain_entry(part)
-        if d and d not in seen:
-            seen.add(d)
-            candidates.append(d)
-
-    for raw in DEFAULT_DOMAIN_CANDIDATES:
+    def add_cand(raw):
         d = _normalize_domain_entry(raw)
         if d and d not in seen:
             seen.add(d)
             candidates.append(d)
 
+    add_cand(os.environ.get("GAVANG_BASE_URL", ""))
+
+    for part in re.split(r"[,\s;]+", os.environ.get("GAVANG_DOMAINS", "")):
+        add_cand(part)
+
+    seed_url = (os.environ.get("GAVANG_SEED_URL", "") or "").strip()
+    if seed_url:
+        seed_text = fetch_text(seed_url, quiet_404=True, referer="", origin="")
+        for d in _extract_domains_from_text(seed_text):
+            add_cand(d)
+
+    for raw in DEFAULT_DOMAIN_CANDIDATES:
+        add_cand(raw)
+
     return candidates
 
 
-def resolve_base_domain(candidates):
-    extra_discovered = []
-    seen_probed = set()
+def _probe_domain_has_matches(root):
+    probes = (
+        f"{root}/app/uploads/match-content/update-content.json",
+        f"{root}/wp-json/ba/v1/update-content",
+        f"{root}/app/uploads/match-content/update-bb-content.json",
+    )
+    for p_url in probes:
+        raw = fetch_text(p_url, quiet_404=True, referer=f"{root}/", origin=root)
+        if raw and ("match-card" in raw or "live_content" in raw):
+            return True
+    return False
 
+
+def resolve_base_domain(candidates):
+    seen_probed = set()
     queue = list(candidates)
+    fallback_alive = None
+
     while queue:
         base = _normalize_domain_entry(queue.pop(0))
         if not base or base in seen_probed:
@@ -143,6 +180,7 @@ def resolve_base_domain(candidates):
 
         root = base
         body = ""
+        reachable = False
         try:
             req = urllib.request.Request(
                 f"{base}/",
@@ -151,29 +189,29 @@ def resolve_base_domain(candidates):
                 },
             )
             with urllib.request.urlopen(req, timeout=10) as resp:
-                final_url = resp.geturl() or base
-                parsed = urllib.parse.urlparse(final_url)
+                reachable = True
+                parsed = urllib.parse.urlparse(resp.geturl() or base)
                 if parsed.scheme and parsed.netloc:
                     root = f"{parsed.scheme}://{parsed.netloc}"
-                body = resp.read(32768).decode("utf-8", errors="replace")
+                body = resp.read(65536).decode("utf-8", errors="replace")
         except Exception:
             pass
 
-        if root not in seen_probed:
-            probe = fetch_text(
-                f"{root}/app/uploads/match-content/update-content.json",
-                quiet_404=True,
-            )
-            if probe and "live_content" in probe:
-                return root
+        if reachable and fallback_alive is None:
+            fallback_alive = root
 
-        if body:
-            for m in re.finditer(r"https?://([a-z0-9.-]*gavang[a-z0-9.-]*)", body, re.I):
-                found_root = f"https://{m.group(1).lower().rstrip('/')}"
-                if found_root not in seen_probed and found_root not in extra_discovered:
-                    extra_discovered.append(found_root)
-                    queue.append(found_root)
+        if _probe_domain_has_matches(root):
+            return root
 
+        if "match-card" in body:
+            return root
+
+        for found_root in _extract_domains_from_text(body):
+            if found_root not in seen_probed:
+                queue.append(found_root)
+
+    if fallback_alive:
+        return fallback_alive
     return candidates[0] if candidates else DEFAULT_DOMAIN_CANDIDATES[0]
 
 
@@ -329,6 +367,47 @@ def extract_html_blobs():
     home_html = fetch_text(f"{BASE_SITE_URL}/", quiet_404=True)
     if home_html and "match-card" in home_html:
         blobs.append((home_html, None))
+
+    return blobs
+
+
+def extract_html_blobs_playwright(page):
+    blobs = []
+    captured_json_html = []
+
+    def handle_response(resp):
+        try:
+            ct = (resp.headers.get("content-type") or "").lower()
+            if "json" in ct or "update-content" in resp.url:
+                txt = resp.text()
+                if "match-card" in txt:
+                    captured_json_html.append((resp.url, txt))
+        except Exception:
+            pass
+
+    page.on("response", handle_response)
+    try:
+        page.goto(f"{BASE_SITE_URL}/", wait_until="domcontentloaded", timeout=20000)
+        page.wait_for_timeout(1500)
+        content = page.content()
+        if "match-card" in content:
+            blobs.append((content, None))
+    except Exception as e:
+        print(f"Lỗi fallback Playwright trang chủ: {e}", flush=True)
+    finally:
+        page.remove_listener("response", handle_response)
+
+    for url, raw in captured_json_html:
+        sport = "basketball" if "bb-content" in url else "football"
+        try:
+            payload = json.loads(raw)
+            lc = payload.get("live_content") if isinstance(payload, dict) else ""
+            if isinstance(lc, str) and "match-card" in lc:
+                blobs.append((lc, sport))
+                continue
+        except Exception:
+            pass
+        blobs.append((raw, sport))
 
     return blobs
 
@@ -618,29 +697,8 @@ def generate_m3u():
     print(f"Bắt đầu lấy dữ liệu từ {BASE_SITE_URL}...", flush=True)
 
     blobs = extract_html_blobs()
-    if not blobs:
-        print("Không lấy được dữ liệu danh sách trận.", flush=True)
-        return
-
     fb_map, bb_map, bb_ids = fetch_status_maps()
     all_matches = []
-    for html_blob, forced_sport in blobs:
-        all_matches.extend(parse_matches_from_html(html_blob, fb_map, bb_map, bb_ids, forced_sport=forced_sport))
-
-    seen_match_ids = set()
-    unique_matches = []
-    for m in all_matches:
-        if m["match_id"] not in seen_match_ids:
-            seen_match_ids.add(m["match_id"])
-            unique_matches.append(m)
-
-    unique_matches.sort(key=lambda x: (0 if (x["is_hot"] or x["is_live"]) else 1, x["dt_sort"]))
-    print(f"Tìm thấy {len(unique_matches)} trận phù hợp khung thời gian.", flush=True)
-
-    m3u_lines = ["#EXTM3U", ""]
-    total_channels = 0
-    matches_with_streams = 0
-    seen_global_lines = set()
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
@@ -655,6 +713,30 @@ def generate_m3u():
             else route.continue_(),
         )
         page = context.new_page()
+
+        if not blobs:
+            print("HTTP tĩnh chưa có danh sách trận, thử fallback Playwright...", flush=True)
+            blobs = extract_html_blobs_playwright(page)
+
+        for html_blob, forced_sport in blobs:
+            all_matches.extend(
+                parse_matches_from_html(html_blob, fb_map, bb_map, bb_ids, forced_sport=forced_sport)
+            )
+
+        seen_match_ids = set()
+        unique_matches = []
+        for m in all_matches:
+            if m["match_id"] not in seen_match_ids:
+                seen_match_ids.add(m["match_id"])
+                unique_matches.append(m)
+
+        unique_matches.sort(key=lambda x: (0 if (x["is_hot"] or x["is_live"]) else 1, x["dt_sort"]))
+        print(f"Tìm thấy {len(unique_matches)} trận phù hợp khung thời gian.", flush=True)
+
+        m3u_lines = ["#EXTM3U", ""]
+        total_channels = 0
+        matches_with_streams = 0
+        seen_global_lines = set()
 
         for m in unique_matches:
             streams = collect_match_streams_playwright(page, m)
@@ -686,6 +768,10 @@ def generate_m3u():
                 matches_with_streams += 1
 
         browser.close()
+
+    if total_channels == 0:
+        print("Không lấy được luồng nào, giữ nguyên file playlist hiện tại.", flush=True)
+        return
 
     with open(OUTPUT_M3U, "w", encoding="utf-8") as f:
         f.write("\n".join(m3u_lines).strip() + "\n")
