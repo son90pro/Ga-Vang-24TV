@@ -605,4 +605,224 @@ def collect_match_streams_playwright(page, match_obj, debug_idx=0):
         clean_u = normalize_url(surl)
         if not clean_u:
             return
-        cas
+        caster_clean = re.sub(r"\s+", " ", (caster or "").strip())
+        score = caster_priority_score(caster_clean)
+        if score == 0 and caster_clean.lower() in STRICT_NON_VI:
+            return
+        if not caster_clean or "_ba_" in caster_clean.lower() or "{{" in caster_clean:
+            caster_clean = "BLV"
+            score = 1
+
+        secondary = is_secondary_stream_label(caster_clean)
+        sid = extract_stream_id_from_url(clean_u)
+        key = f"{sid or clean_u}|{stype}"
+        if key in seen_local:
+            return
+        seen_local.add(key)
+
+        items.append({
+            "caster": caster_clean,
+            "stype": stype,
+            "surl": clean_u,
+            "sid": sid,
+            "score": score,
+            "is_secondary": secondary,
+            "order": order_counter,
+        })
+        order_counter += 1
+
+    def handle_response(resp):
+        u = resp.url
+        ul = u.lower()
+        if ".m3u8" in ul or ".flv" in ul:
+            clean_u = normalize_url(u)
+            if clean_u and clean_u not in captured_media:
+                captured_media.append(clean_u)
+        elif any(k in ul for k in ("stream", "play", "embed", "live", "token", "m3u8")):
+            if u not in captured_hints and len(captured_hints) < 15:
+                captured_hints.append(u)
+        try:
+            ct = (resp.headers.get("content-type") or "").lower()
+            if "json" in ct or "text" in ct:
+                body = resp.text()
+                for m_u in re.findall(r"https?://[^\"'\\\s<>]+?\.(?:m3u8|flv)(?:\?[^\"'\\\s<>]*)?", body, re.I):
+                    clean_u = normalize_url(m_u)
+                    if clean_u and clean_u not in captured_media:
+                        captured_media.append(clean_u)
+        except Exception:
+            pass
+
+    page.on("response", handle_response)
+
+    count = 0
+    try:
+        page.goto(match_url, wait_until="domcontentloaded", timeout=15000)
+        try:
+            page.wait_for_selector(".commentator-card, [data-embed], iframe", timeout=4500)
+        except Exception:
+            pass
+        page.wait_for_timeout(1200)
+
+        cards = page.locator(".commentator-card")
+        count = cards.count()
+
+        for i in range(count):
+            card = cards.nth(i)
+            caster = (card.get_attribute("data-stream-name") or "").strip()
+            if not caster or "_BA_" in caster or "{{" in caster:
+                txt = (card.inner_text() or "").strip()
+                caster = txt.splitlines()[0].strip() if txt else ""
+
+            embed_val = (
+                card.get_attribute("data-embed")
+                or card.get_attribute("data-url")
+                or card.get_attribute("data-src")
+                or ""
+            ).strip()
+            topic_id = (card.get_attribute("data-topic-id") or "").strip()
+
+            proto_map = extract_streams_from_embed(embed_val)
+            if not proto_map and "_" in topic_id:
+                stream_id = topic_id.split("_", 1)[1].strip()
+                if stream_id:
+                    proto_map["hls"] = f"https://playback.livetl005.com/live/{stream_id}.m3u8"
+                    proto_map["flv"] = f"https://playback.livetl005.com/live/{stream_id}.flv"
+
+            for stype in ALLOWED_PROTOCOLS:
+                if proto_map.get(stype):
+                    add_stream(caster or f"BLV {i + 1}", stype, proto_map[stype])
+
+        if not items:
+            iframe_srcs = page.evaluate(
+                "() => Array.from(document.querySelectorAll('iframe')).map(el => el.src || el.dataset.src || '')"
+            )
+            for src in iframe_srcs or []:
+                proto_map = extract_streams_from_embed(src)
+                for stype in ALLOWED_PROTOCOLS:
+                    if proto_map.get(stype):
+                        add_stream("BLV", stype, proto_map[stype])
+
+        if not items:
+            page_html = page.content()
+            for m_q in re.finditer(r"(?:[?&]|%3F|%26)(hls|flv)=([^&\"'<>\\]+)", page_html, re.I):
+                add_stream("BLV", m_q.group(1).lower(), urllib.parse.unquote(m_q.group(2)))
+
+            for m_raw in re.finditer(r"https?://[^\s\"'<>\\]+\.(?:m3u8|flv)(?:\?[^\s\"'<>\\]*)?", page_html, re.I):
+                raw_u = m_raw.group(0)
+                stype = "hls" if ".m3u8" in raw_u.lower() else "flv"
+                add_stream("BLV", stype, raw_u)
+
+            for media_u in captured_media:
+                stype = "hls" if ".m3u8" in media_u.lower() else "flv"
+                add_stream("BLV", stype, media_u)
+
+        if debug_idx < 3 and not items:
+            print(
+                f"[DEBUG #{debug_idx}] {match_id} cards={count} media={len(captured_media)} hints={captured_hints[:3]}",
+                flush=True,
+            )
+
+    except Exception as e:
+        print(f"Lỗi mở trận {match_url} ({match_id}): {e}", flush=True)
+    finally:
+        page.remove_listener("response", handle_response)
+
+    return select_primary_hls_flv(items)
+
+
+def generate_m3u():
+    apply_resolved_domain()
+    print(f"Bắt đầu lấy dữ liệu từ {BASE_SITE_URL}...", flush=True)
+
+    blobs = extract_html_blobs()
+    fb_map, bb_map, bb_ids = fetch_status_maps()
+    all_matches = []
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        context = browser.new_context(
+            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            extra_http_headers={"Referer": REFERER_URL, "Origin": ORIGIN_URL},
+        )
+        context.route(
+            "**/*",
+            lambda route: route.abort()
+            if route.request.resource_type in {"image", "media", "font"}
+            else route.continue_(),
+        )
+        page = context.new_page()
+
+        if not blobs:
+            print("HTTP tĩnh chưa có danh sách trận, thử fallback Playwright...", flush=True)
+            blobs = extract_html_blobs_playwright(page)
+
+        for html_blob, forced_sport in blobs:
+            all_matches.extend(
+                parse_matches_from_html(html_blob, fb_map, bb_map, bb_ids, forced_sport=forced_sport)
+            )
+
+        seen_match_ids = set()
+        unique_matches = []
+        for m in all_matches:
+            if m["match_id"] not in seen_match_ids:
+                seen_match_ids.add(m["match_id"])
+                unique_matches.append(m)
+
+        unique_matches.sort(key=lambda x: (0 if (x["is_hot"] or x["is_live"]) else 1, x["dt_sort"]))
+        print(f"Tìm thấy {len(unique_matches)} trận phù hợp khung thời gian.", flush=True)
+
+        m3u_lines = ["#EXTM3U", ""]
+        total_channels = 0
+        matches_with_streams = 0
+        seen_global_lines = set()
+
+        for idx, m in enumerate(unique_matches):
+            streams = collect_match_streams_playwright(page, m, debug_idx=idx)
+            if not streams:
+                continue
+
+            added_for_match = 0
+            group_name = GROUP_BASKETBALL if m["is_basketball"] else GROUP_FOOTBALL
+            hot_prefix = "🔥 " if m["is_hot"] else ""
+
+            for item in streams:
+                global_key = f"{m['match_id']}|{item['surl']}|{item['stype']}"
+                if global_key in seen_global_lines:
+                    continue
+                seen_global_lines.add(global_key)
+
+                proto_tag = f" ({item['stype'].upper()})"
+                title = f'{hot_prefix}{m["status_icon"]} {m["time"]} {m["home"]} vs {m["away"]} [{item["caster"]}]{proto_tag}'
+                extinf = f'#EXTINF:-1 tvg-logo="{m["logo"]}" group-title="{group_name}",{title}'
+                m3u_lines.append(extinf)
+                m3u_lines.append(f"#EXTVLCOPT:http-referrer={REFERER_URL}")
+                m3u_lines.append(f"#EXTVLCOPT:http-origin={ORIGIN_URL}")
+                m3u_lines.append(item["surl"])
+                m3u_lines.append("")
+                total_channels += 1
+                added_for_match += 1
+
+            if added_for_match > 0:
+                matches_with_streams += 1
+
+        browser.close()
+
+    if total_channels == 0:
+        print("Không lấy được luồng nào, giữ nguyên file playlist hiện tại.", flush=True)
+        return
+
+    with open(OUTPUT_M3U, "w", encoding="utf-8") as f:
+        f.write("\n".join(m3u_lines).strip() + "\n")
+
+    print(
+        f"Đã cập nhật thành công {matches_with_streams}/{len(unique_matches)} trận ({total_channels} luồng) vào {OUTPUT_M3U}!",
+        flush=True,
+    )
+
+
+if __name__ == "__main__":
+    try:
+        generate_m3u()
+    except Exception:
+        print("Lỗi nghiêm trọng khi chạy update_playlist.py:", flush=True)
+        traceback.print_exc()
